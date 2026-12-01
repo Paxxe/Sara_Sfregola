@@ -17,7 +17,7 @@
           "settings": {
             "source": "type",
             "metafield": "custom.linea",
-            "text": "COUTURE"
+            "text": "{{ product.metafields.custom.categoria.value }}"
           }
         },
         "title": {
