@@ -262,7 +262,7 @@
             >
               {%- if block.settings.italic_split and title_rest != blank -%}
                 {{ title_first }}
-                <em class="text-[1.18em] leading-[1.05] tracking-normal md:block">{{ title_rest }}</em>
+                <em class="text-[1.08em] leading-[1.05] tracking-normal md:block">{{ title_rest }}</em>
               {%- else -%}
                 {{ product.title }}
               {%- endif -%}
@@ -285,7 +285,7 @@
               {%- render 'metafield-value', product: product, key: block.settings.metafield, fallback: block.settings.text -%}
             {%- endcapture -%}
             {%- if opening_text != blank -%}
-              <div class="mb-[30px] mt-5 font-serif text-[22px] leading-[1.45] [&_p]:m-0" {{ block.shopify_attributes }}>
+              <div class="mb-[30px] mt-5 font-serif text-[22px] leading-[1.45] [&_p]:m-0 [&_p+p]:mt-3" {{ block.shopify_attributes }}>
                 {{ opening_text }}
               </div>
             {%- endif -%}
@@ -295,7 +295,7 @@
               {%- render 'metafield-value', product: product, key: block.settings.hours_key, fallback: '—', plain: true -%}
             {%- endcapture -%}
             {%- capture hours_text -%}
-              {%- render 'metafield-value', product: product, key: block.settings.text_key, fallback: block.settings.text, plain: true -%}
+              {%- render 'metafield-value', product: product, key: block.settings.text_key, fallback: block.settings.text -%}
             {%- endcapture -%}
             <div class="my-[22px] bg-[#e9e4d9] px-[15px] py-5 md:mb-[30px] md:mt-[25px] md:px-6 md:py-[25px]" {{ block.shopify_attributes }}>
               <div class="flex items-center gap-6">
@@ -308,7 +308,7 @@
                 </span>
               </div>
               {%- if hours_text != blank -%}
-                <p class="mt-5 font-serif text-[21px] italic leading-[1.4]">{{ hours_text }}</p>
+                <div class="mt-5 font-serif text-[21px] italic leading-[1.4] [&_p]:m-0 [&_p+p]:mt-3">{{ hours_text }}</div>
               {%- endif -%}
             </div>
 
@@ -1019,13 +1019,14 @@
       "limit": 1,
       "settings": [
         {
-          "type": "text",
+          "type": "richtext",
           "id": "metafield",
           "label": "Metafield",
-          "default": "custom.incipit"
+          "default": "<p>custom.incipit</p>",
+          "info": "Collega il metafield (anche rich text) con l'icona origine dinamica, oppure scrivi la chiave (es. custom.incipit)."
         },
         {
-          "type": "textarea",
+          "type": "richtext",
           "id": "text",
           "label": "Testo se vuoto"
         }
@@ -1062,10 +1063,11 @@
           "default": "Monte ore in attesa di conferma"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "text_key",
           "label": "Metafield testo",
-          "default": "custom.testo_ore"
+          "default": "<p>custom.testo_ore</p>",
+          "info": "Collega il metafield (anche rich text) con l'icona origine dinamica, oppure scrivi la chiave (es. custom.testo_ore)."
         },
         {
           "type": "textarea",

@@ -13,7 +13,10 @@
 {%- liquid
   assign mf = blank
   assign is_ref = false
-  assign key_clean = key | strip
+  comment
+    strip_html: la chiave può arrivare da un campo richtext ("<p>custom.x</p>")
+  endcomment
+  assign key_clean = key | strip_html | strip
 
   if key_clean != blank
     assign key_parts = key_clean | split: '.'

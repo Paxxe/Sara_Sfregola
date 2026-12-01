@@ -36,7 +36,7 @@
         "opening": {
           "type": "opening",
           "settings": {
-            "metafield": "custom.incipit",
+            "metafield": "<p>custom.incipit</p>",
             "text": ""
           }
         },
@@ -47,7 +47,7 @@
             "hours_key": "custom.ore_manifattura",
             "note_key": "custom.nota_ore",
             "note": "Monte ore in attesa di conferma",
-            "text_key": "custom.testo_ore",
+            "text_key": "<p>custom.testo_ore</p>",
             "text": "Il disegno prende forma sul tombolo, nell’intreccio paziente dei fuselli. È questo tempo a rendere ogni creazione irripetibile."
           }
         },
