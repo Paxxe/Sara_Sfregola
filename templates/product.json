@@ -33,6 +33,13 @@
             "fallback": "{{ product.metafields.custom.descrizione_breve | metafield_tag }}"
           }
         },
+        "opening_HTcjch": {
+          "type": "opening",
+          "settings": {
+            "metafield": "custom.incipit",
+            "text": "rgerdger"
+          }
+        },
         "hours": {
           "type": "hours",
           "settings": {
@@ -50,7 +57,7 @@
             "show_label": false,
             "label": "Prezzo",
             "note_key": "",
-            "note": "Realizzato su ordinazione"
+            "note": ""
           }
         },
         "variants": {
@@ -61,14 +68,6 @@
             "color_map": "Rame:#ac6946, Cioccolato:#4a3027",
             "size_guide_page": "",
             "size_guide_label": "Guida alle misure"
-          }
-        },
-        "production": {
-          "type": "production_time",
-          "settings": {
-            "label": "TEMPO DI REALIZZAZIONE",
-            "metafield": "custom.tempo_realizzazione",
-            "fallback": "Da definire"
           }
         },
         "buy": {
@@ -87,6 +86,27 @@
             "label_hips": "Fianchi",
             "label_height": "Altezza",
             "measures_note": "Dopo l'ordine l'atelier ti contatterà per confermare le misure prima di iniziare la lavorazione."
+          }
+        },
+        "personal_service_qrKBTX": {
+          "type": "personal_service",
+          "settings": {
+            "heading": "Un consiglio,",
+            "italic": "solo per te.",
+            "text": "Hai un dubbio sulla taglia o desideri una versione su misura? Raccontaci come vorresti indossarla. Sara ti accompagna nella scelta.",
+            "button_label": "Richiedi una consulenza d’atelier",
+            "bespoke_value": "Personalizzata",
+            "whatsapp": "",
+            "whatsapp_label": "WhatsApp · Scrivici",
+            "email": "",
+            "email_label": "Email all’atelier",
+            "note": "",
+            "dialog_eyebrow": "CONSULENZA PRIVATA",
+            "dialog_heading": "Immaginiamola insieme.",
+            "message_label": "Raccontaci il tuo desiderio",
+            "message_placeholder": "L’occasione, la vestibilità o la personalizzazione che immagini",
+            "submit_label": "Invia la richiesta",
+            "success_message": "Grazie, la tua richiesta è arrivata in atelier. Sara ti ricontatterà al più presto."
           }
         },
         "consult": {
@@ -203,11 +223,12 @@
         "eyebrow",
         "title",
         "subtitle_haxTQi",
+        "opening_HTcjch",
         "hours",
         "price",
         "variants",
-        "production",
         "buy",
+        "personal_service_qrKBTX",
         "consult",
         "look_6KtzV8",
         "descrizione",
