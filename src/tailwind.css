@@ -920,167 +920,188 @@
   /* ------------------------------------------------------------------------
      Pagina Atelier
      ------------------------------------------------------------------------ */
-  .atelier-opening {
-    padding: 50px 7% 70px;
+  .atelier-title {
+    margin-top: 18px;
+    font-size: clamp(34px, 3.6vw, 54px);
+    line-height: 1.12;
   }
 
-  .atelier-opening__title {
-    @apply min-w-0;
-    padding-bottom: 45px;
+  .atelier-title em {
+    font-size: 1.2em;
   }
 
-  .atelier-opening__heading {
-    font-size: clamp(45px, 5.5vw, 82px);
-    letter-spacing: -1.5px;
-    line-height: 1.1;
+  .atelier-body {
+    margin-top: 26px;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.8;
   }
 
-  .atelier-opening__lead {
-    max-width: 25ch;
-    margin-top: 20px;
-    font-size: clamp(19px, 2vw, 28px);
-    line-height: 1.35;
+  .atelier-body--flush {
+    margin-top: 0;
   }
 
-  .atelier-opening__lead em {
-    @apply font-serif italic;
-    font-size: 1.12em;
+  .atelier-body p + p {
+    margin-top: 1em;
   }
 
-  .atelier-opening__images {
-    @apply relative min-w-0;
-    padding: 0 0 24px 16%;
-  }
-
-  .atelier-opening__main {
-    @apply relative overflow-hidden bg-mist;
-    height: clamp(440px, 46vw, 630px);
-  }
-
-  .atelier-opening__detail {
-    @apply absolute bottom-0 left-0 overflow-hidden bg-oat;
-    width: 37%;
-    aspect-ratio: 2 / 3;
-    border: 8px solid rgb(var(--color-paper));
-  }
-
-  @media (min-width: 721px) {
-    .atelier-opening {
-      @apply grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-      gap: 5%;
-      padding: clamp(65px, 6vw, 80px) 6% clamp(65px, 7vw, 90px);
-    }
-
-    .atelier-opening__title {
-      padding: 40px 0;
-    }
-
-    .atelier-opening__images {
-      padding-bottom: 48px;
-    }
-
-    .atelier-opening__detail {
-      width: 44%;
-      border-width: 13px;
-    }
-  }
-
-  /* La stilista */
-  .atelier-story {
+  /* Apertura: immagine a sinistra, titolo a destra */
+  .atelier-hero {
     @apply grid grid-cols-1;
-    gap: 50px;
-    padding: 30px 8% 75px;
   }
 
-  .atelier-story__images {
-    @apply relative min-w-0;
-    padding-bottom: clamp(40px, 6vw, 90px);
+  .atelier-hero__media {
+    @apply relative overflow-hidden bg-mist;
+    aspect-ratio: 4 / 5;
   }
 
-  .atelier-story__portrait {
-    @apply relative m-0 overflow-hidden bg-mist;
-    width: 81%;
-    aspect-ratio: 2 / 3;
+  .atelier-hero__content {
+    @apply flex min-w-0 flex-col justify-center;
+    padding: 56px 8% 72px;
   }
 
-  .atelier-story__detail {
-    @apply absolute bottom-0 right-0 m-0 bg-mist;
-    width: 45%;
-    border: clamp(6px, 0.8vw, 12px) solid rgb(var(--color-paper));
+  .atelier-hero__title {
+    margin-top: 22px;
+    font-size: clamp(48px, 5.4vw, 84px);
+    letter-spacing: -1.5px;
+    line-height: 1.05;
   }
 
-  .atelier-story__lead {
-    margin-top: 24px;
-    font-size: clamp(20px, 2.2vw, 30px);
-    line-height: 1.4;
+  .atelier-hero__title em {
+    font-size: 1.2em;
+  }
+
+  .atelier-hero__lead {
+    margin-top: 26px;
+    font-size: clamp(19px, 1.7vw, 26px);
+    line-height: 1.35;
     letter-spacing: -0.3px;
   }
 
-  .atelier-story__text {
-    margin-top: 22px;
-    max-width: 65ch;
-    font-size: 15px;
-    line-height: 1.75;
+  .atelier-hero__lead em {
+    @apply font-serif italic;
+    font-size: 1.15em;
   }
 
-  .atelier-story__chapter {
-    margin-top: 38px;
-    padding-top: 25px;
-    @apply border-t border-line;
-  }
-
-  .atelier-story__chapter-title {
-    @apply font-normal;
-    font-size: clamp(26px, 2.6vw, 40px);
-    letter-spacing: -1px;
-    line-height: 1.2;
+  .atelier-hero__text {
+    margin-top: 26px;
+    max-width: 54ch;
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   @media (min-width: 721px) {
-    .atelier-story {
+    .atelier-hero {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(32px, 7vw, 110px);
-      align-items: start;
-      padding: clamp(55px, 8vw, 120px) 10% 130px;
+      min-height: min(calc(100svh - 90px), 880px);
+    }
+
+    .atelier-hero__media {
+      aspect-ratio: auto;
+      min-height: 560px;
+    }
+
+    .atelier-hero__content {
+      padding: 80px 10% 80px 9%;
     }
   }
 
-  /* Territorio (editorial-atelier stile "territorio") */
-  .territory {
+  /* La stilista: testo + ritratto su fondo sabbia */
+  .atelier-designer {
     @apply grid grid-cols-1 items-center bg-sand;
-    gap: 24px;
-    padding: clamp(48px, 8vw, 115px) 8%;
+    gap: 48px;
+    padding: 72px 8% 80px;
   }
 
-  .territory__title {
-    font-size: clamp(44px, 8vw, 120px);
-    line-height: 1;
-    margin-bottom: 24px;
-    overflow-wrap: anywhere;
-  }
-
-  .territory__text {
-    max-width: 34ch;
-    font-size: 16px;
-    line-height: 1.65;
-  }
-
-  .territory__figure {
-    @apply m-0;
-  }
-
-  .territory__image {
-    @apply relative overflow-hidden bg-mist;
-    aspect-ratio: 4 / 5;
-    max-height: 670px;
-    width: 100%;
+  .atelier-designer__portrait {
+    @apply relative m-0 overflow-hidden bg-mist;
+    aspect-ratio: 2 / 3;
   }
 
   @media (min-width: 721px) {
-    .territory {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    .atelier-designer {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 12%;
+      padding: clamp(90px, 9vw, 150px) 12%;
+    }
+  }
+
+  /* Capitoli: scuola, mostre… */
+  .atelier-chapters {
+    padding: 64px 8% 80px;
+  }
+
+  .atelier-chapter {
+    @apply grid grid-cols-1 border-t border-rule;
+    gap: 24px;
+    padding-top: 30px;
+  }
+
+  .atelier-chapter + .atelier-chapter {
+    margin-top: 56px;
+  }
+
+  @media (min-width: 721px) {
+    .atelier-chapters {
+      padding: clamp(80px, 8vw, 130px) 12% clamp(90px, 9vw, 150px);
+    }
+
+    .atelier-chapter {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8%;
+      padding-top: clamp(40px, 4vw, 60px);
+    }
+
+    .atelier-chapter + .atelier-chapter {
+      margin-top: clamp(70px, 7vw, 110px);
+    }
+
+    .atelier-chapter .atelier-title {
+      margin-top: 22px;
+    }
+  }
+
+  /* Territorio: immagine ampia + pannello sabbia */
+  .atelier-place {
+    @apply grid grid-cols-1 bg-sand;
+  }
+
+  .atelier-place__media {
+    @apply relative overflow-hidden bg-mist;
+    aspect-ratio: 4 / 3;
+  }
+
+  .atelier-place__content {
+    @apply flex min-w-0 flex-col justify-center;
+    padding: 48px 8% 64px;
+  }
+
+  .atelier-place__title {
+    @apply font-serif font-medium italic;
+    font-size: clamp(22px, 1.8vw, 28px);
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  .atelier-place__text {
+    margin-top: 14px;
+    max-width: 38ch;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  @media (min-width: 721px) {
+    .atelier-place {
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    }
+
+    .atelier-place__media {
+      aspect-ratio: auto;
+      height: clamp(420px, 36vw, 620px);
+    }
+
+    .atelier-place__content {
+      padding: 60px 12% 60px 10%;
     }
   }
 
@@ -1145,10 +1166,44 @@
     margin-bottom: 0;
   }
 
+  .faq-grouped .editorial-title {
+    font-size: clamp(32px, 3.4vw, 50px);
+  }
+
   .faq-grouped__group-title {
     @apply font-normal;
-    margin-bottom: 12px;
-    font-size: 15px;
+    margin-bottom: 8px;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+  }
+
+  .faq-grouped__item {
+    padding-block: 22px;
+  }
+
+  .faq-grouped__item:last-child {
+    @apply border-b-0;
+  }
+
+  .faq-grouped__group {
+    @apply border-b border-rule;
+    padding-bottom: 18px;
+  }
+
+  .faq-grouped__group:last-child {
+    @apply border-b-0;
+  }
+
+  .faq-grouped__item .accordion-body {
+    @apply max-w-[58ch] pt-3 text-[12px] leading-[1.85] text-muted;
+  }
+
+  .faq-grouped__index a {
+    @apply text-ink;
+  }
+
+  .consult__note {
+    @apply mt-[14px] text-[10px] text-muted;
   }
 
   @media (min-width: 721px) {
@@ -1174,6 +1229,179 @@
 
   .consult--paper {
     @apply bg-paper;
+  }
+
+
+  /* ------------------------------------------------------------------------
+     Blog / Press
+     ------------------------------------------------------------------------ */
+  .media-hero__title--sans {
+    @apply font-sans not-italic;
+    letter-spacing: -1.5px;
+  }
+
+  .media-hero__text em {
+    @apply font-serif italic;
+    font-size: 1.15em;
+  }
+
+  .press-list {
+    padding: 64px 8% 80px;
+  }
+
+  .press-list__tags {
+    @apply mb-[45px] flex justify-center gap-[22px] overflow-x-auto whitespace-nowrap;
+  }
+
+  .press-list__grid {
+    @apply grid grid-cols-1;
+    gap: 56px;
+  }
+
+  .press-card {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .press-card__media {
+    @apply relative block overflow-hidden bg-mist;
+    aspect-ratio: 4 / 3;
+  }
+
+  .press-card__media:hover {
+    opacity: 1;
+  }
+
+  .press-card__media img {
+    transition: transform 0.7s;
+  }
+
+  .press-card__media:hover img {
+    transform: scale(1.03);
+  }
+
+  .press-card__cover {
+    @apply flex h-full w-full flex-col justify-between bg-oat text-ink;
+    padding: 9% 8%;
+  }
+
+  .press-card__cover-title {
+    @apply font-serif italic;
+    font-size: clamp(30px, 2.8vw, 44px);
+    line-height: 1.05;
+    max-width: 12ch;
+  }
+
+  .press-card__tag {
+    margin-top: 22px;
+    @apply text-muted;
+  }
+
+  .press-card__title {
+    margin-top: 8px;
+    font-size: clamp(20px, 1.7vw, 26px);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .press-card__meta {
+    margin-top: 8px;
+    @apply text-[11px] text-muted;
+  }
+
+  .press-card__excerpt {
+    margin-top: 12px;
+    max-width: 44ch;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .press-card__link {
+    @apply mt-[18px] self-start border-b border-ink pb-[2px] text-[11px];
+  }
+
+  @media (min-width: 721px) {
+    .press-list {
+      padding: clamp(70px, 7vw, 110px) 8% clamp(90px, 9vw, 140px);
+    }
+
+    .press-list__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 4%;
+      row-gap: clamp(60px, 6vw, 90px);
+    }
+  }
+
+  /* Rassegna stampa */
+  .press-links {
+    @apply bg-sand;
+    padding: 64px 8% 80px;
+  }
+
+  .press-links__title {
+    margin-top: 18px;
+    font-size: clamp(34px, 3.4vw, 52px);
+    line-height: 1.1;
+  }
+
+  .press-links__title em {
+    font-size: 1.2em;
+  }
+
+  .press-links__list {
+    margin-top: 40px;
+  }
+
+  .press-link {
+    @apply grid grid-cols-1 border-t border-rule;
+    gap: 12px;
+    padding: 28px 0;
+  }
+
+  .press-link:last-child {
+    @apply border-b;
+  }
+
+  .press-link__source {
+    @apply text-muted;
+  }
+
+  .press-link__heading {
+    @apply font-normal;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+
+  .press-link__text {
+    margin-top: 8px;
+    max-width: 62ch;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .press-link__cta {
+    @apply mt-2 self-start justify-self-start whitespace-nowrap;
+  }
+
+  @media (min-width: 721px) {
+    .press-links {
+      padding: clamp(80px, 8vw, 120px) 8% clamp(90px, 9vw, 140px);
+    }
+
+    .press-links__list {
+      margin-top: clamp(48px, 5vw, 70px);
+    }
+
+    .press-link {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) auto;
+      column-gap: 5%;
+      align-items: start;
+      padding: 34px 0;
+    }
+
+    .press-link__cta {
+      @apply mt-0 justify-self-end;
+    }
   }
 
 

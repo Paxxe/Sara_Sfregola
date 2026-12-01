@@ -51,7 +51,7 @@
 
       <input type="hidden" name="contact[Origine]" value="{{ page.title | default: 'Su misura' | escape }}">
 
-      <div class="grid grid-cols-1 gap-x-7 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-x-7{% unless section.settings.stacked %} md:grid-cols-2{% endunless %}">
         <label class="consult__field">
           <span>{{ section.settings.label_name }}</span>
           <input class="field-line" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}" required>
@@ -62,7 +62,7 @@
         </label>
 
         {%- assign projects = section.settings.projects | split: ',' -%}
-        <label class="consult__field{% unless section.settings.show_meeting %} md:col-span-2{% endunless %}">
+        <label class="consult__field{% unless section.settings.show_meeting or section.settings.stacked %} md:col-span-2{% endunless %}">
           <span>{{ section.settings.label_project }}</span>
           <select class="field-line" name="contact[{{ section.settings.label_project | escape }}]" data-subject-select>
             {%- if section.settings.project_placeholder != blank -%}
@@ -102,6 +102,9 @@
       <button type="submit" class="btn-solid mt-[34px] !rounded-full !px-8 !py-[18px] !text-[14px]">
         {{- section.settings.submit_label -}}
       </button>
+      {%- if section.settings.note != blank -%}
+        <p class="consult__note">{{ section.settings.note }}</p>
+      {%- endif -%}
     {%- endform -%}
   </div>
 </section>
@@ -202,6 +205,12 @@
       "type": "header",
       "content": "Modulo"
     },
+    {
+      "type": "checkbox",
+      "id": "stacked",
+      "label": "Campi su una sola colonna",
+      "default": false
+    },
     { "type": "text", "id": "label_name", "label": "Etichetta nome", "default": "Il tuo nome" },
     { "type": "text", "id": "label_email", "label": "Etichetta email", "default": "La tua email" },
     { "type": "text", "id": "label_project", "label": "Etichetta progetto / argomento", "default": "Cosa stai immaginando?" },
@@ -237,6 +246,7 @@
     { "type": "text", "id": "label_message", "label": "Etichetta messaggio", "default": "Raccontaci il tuo desiderio" },
     { "type": "text", "id": "message_placeholder", "label": "Suggerimento messaggio", "default": "Un’idea, un’occasione, un dettaglio che ami…" },
     { "type": "text", "id": "submit_label", "label": "Testo invio", "default": "Iniziamo a immaginare" },
+    { "type": "text", "id": "note", "label": "Nota sotto il pulsante" },
     {
       "type": "text",
       "id": "success_message",

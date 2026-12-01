@@ -1,0 +1,69 @@
+<section class="atelier-hero" aria-labelledby="Heading-{{ section.id }}">
+  <div class="atelier-hero__media">
+    {%- render 'media',
+      image: section.settings.image,
+      placeholder: 'lifestyle-2',
+      class: 'h-full w-full object-cover',
+      sizes: '(min-width: 721px) 52vw, 100vw',
+      priority: true
+    -%}
+  </div>
+
+  <div class="atelier-hero__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1 id="Heading-{{ section.id }}" class="atelier-hero__title">{{ section.settings.heading }}</h1>
+    {%- if section.settings.lead != blank -%}
+      <p class="atelier-hero__lead">{{ section.settings.lead | replace: '||', '<br>' }}</p>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="rte atelier-hero__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Atelier · Apertura",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Immagine"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sopratitolo",
+      "default": "ARTI TESSILI · HAUTE COUTURE"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Titolo",
+      "info": "Usa il corsivo per le parole in serif.",
+      "default": "L’<em>atelier</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Sottotitolo",
+      "info": "Usa il corsivo per le parole in serif. Scrivi || per andare a capo.",
+      "default": "Il sapere delle mani,||la libertà di <em>creare.</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Testo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Atelier · Apertura",
+      "category": "Atelier"
+    }
+  ]
+}
+{% endschema %}

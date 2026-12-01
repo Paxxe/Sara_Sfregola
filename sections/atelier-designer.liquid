@@ -1,0 +1,86 @@
+<section
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+  class="atelier-designer"
+  aria-labelledby="Heading-{{ section.id }}"
+>
+  <div class="atelier-designer__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h2 id="Heading-{{ section.id }}" class="atelier-title">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}
+      <div class="rte atelier-body">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.link_label != blank -%}
+      <a class="line-link mt-[30px]" href="{{ section.settings.link_url | default: routes.root_url }}">
+        {{- section.settings.link_label }} ↗
+      </a>
+    {%- endif -%}
+  </div>
+
+  <figure class="atelier-designer__portrait">
+    {%- render 'media',
+      image: section.settings.image,
+      placeholder: 'lifestyle-1',
+      class: 'h-full w-full object-cover',
+      sizes: '(min-width: 721px) 30vw, 84vw'
+    -%}
+  </figure>
+</section>
+
+{% schema %}
+{
+  "name": "Atelier · La stilista",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancora (id)",
+      "default": "stilista"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sopratitolo",
+      "default": "SARA SFREGOLA"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Titolo",
+      "info": "Usa il corsivo per le parole in serif.",
+      "default": "La <em>stilista</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Testo"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Testo pulsante",
+      "default": "Scopri le tecniche"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Ritratto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Atelier · La stilista",
+      "category": "Atelier"
+    }
+  ]
+}
+{% endschema %}

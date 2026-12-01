@@ -9,12 +9,90 @@
  */
 {
   "sections": {
+    "hero": {
+      "type": "media-hero",
+      "settings": {
+        "overlay": 40,
+        "eyebrow": "IL MONDO DELL’ATELIER",
+        "heading": "Press",
+        "title_sans": true,
+        "text": "<p>Storie, incontri e pubblicazioni<br>che raccontano il nostro <em>lavoro.</em></p>",
+        "page_heading": true
+      }
+    },
     "main": {
       "type": "main-blog",
-      "settings": {}
+      "settings": {
+        "show_heading": false,
+        "show_tags": false,
+        "read_label": "Leggi la storia",
+        "per_page": 9
+      }
+    },
+    "rassegna": {
+      "type": "press-links",
+      "blocks": {
+        "fashionunited": {
+          "type": "link",
+          "settings": {
+            "source": "FASHIONUNITED · 6 AGOSTO 2025",
+            "title": "La moda italiana a Montréal",
+            "text": "Isabella Naef presenta la tappa canadese delle Giornate della Moda Italiana nel Mondo e cita Sara Sfregola tra i brand protagonisti delle installazioni dedicate alla moda femminile.",
+            "link_label": "Leggi su FashionUnited",
+            "url": ""
+          }
+        },
+        "cna-nazionale": {
+          "type": "link",
+          "settings": {
+            "source": "CNA NAZIONALE · 6 AGOSTO 2025",
+            "title": "Le Giornate della Moda Italiana nel Mondo",
+            "text": "Il comunicato nazionale illustra il progetto promosso dalla Farnesina, le installazioni curate da CNA Federmoda e il programma culturale di Montréal.",
+            "link_label": "Leggi su CNA Nazionale",
+            "url": ""
+          }
+        },
+        "cna-bari-bat": {
+          "type": "link",
+          "settings": {
+            "source": "CNA BARI-BAT · 7 AGOSTO 2025",
+            "title": "La moda pugliese a Montréal",
+            "text": "Il comunicato territoriale valorizza la partecipazione di Sara Sfregola e Gordon Confezioni, due realtà associate a CNA Bari-BAT selezionate per rappresentare la moda pugliese in Canada.",
+            "link_label": "Leggi su CNA Bari-BAT",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "fashionunited",
+        "cna-nazionale",
+        "cna-bari-bat"
+      ],
+      "settings": {
+        "anchor": "rassegna",
+        "eyebrow": "DICONO DI NOI",
+        "heading": "Sguardi <em>esterni.</em>"
+      }
+    },
+    "contatto": {
+      "type": "editorial-time",
+      "settings": {
+        "eyebrow": "STAMPA E COLLABORAZIONI",
+        "heading": "Un nuovo <em>dialogo.</em>",
+        "heading_italic": "",
+        "text": "",
+        "link_label": "Entra in contatto con l’atelier",
+        "link_url": "/pages/contact#messaggio-press",
+        "button_label": "",
+        "button_url": "",
+        "spacious": true
+      }
     }
   },
   "order": [
-    "main"
+    "hero",
+    "main",
+    "rassegna",
+    "contatto"
   ]
 }

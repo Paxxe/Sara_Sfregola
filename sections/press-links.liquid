@@ -1,0 +1,104 @@
+<section
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+  class="press-links"
+  aria-labelledby="Heading-{{ section.id }}"
+>
+  {%- if section.settings.eyebrow != blank -%}
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+  {%- endif -%}
+  <h2 id="Heading-{{ section.id }}" class="press-links__title">{{ section.settings.heading }}</h2>
+
+  <ul class="press-links__list" role="list">
+    {%- for block in section.blocks -%}
+      <li class="press-link" {{ block.shopify_attributes }}>
+        <p class="eyebrow press-link__source">{{ block.settings.source }}</p>
+        <div class="min-w-0">
+          <h3 class="press-link__heading">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="press-link__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </div>
+        {%- if block.settings.link_label != blank and block.settings.url != blank -%}
+          <a class="line-link press-link__cta" href="{{ block.settings.url }}" target="_blank" rel="noopener">
+            {{- block.settings.link_label -}}
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Rassegna stampa",
+  "tag": "div",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancora (id)",
+      "default": "rassegna"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sopratitolo",
+      "default": "DICONO DI NOI"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Titolo",
+      "info": "Usa il corsivo per le parole in serif.",
+      "default": "Sguardi <em>esterni.</em>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Uscita stampa",
+      "settings": [
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Testata e data",
+          "default": "TESTATA · 1 GENNAIO 2026"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titolo",
+          "default": "Titolo dell’articolo"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Descrizione"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Testo pulsante",
+          "default": "Leggi l’articolo"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link esterno",
+          "info": "Il pulsante compare solo se c’è un link."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rassegna stampa",
+      "category": "Editoriale",
+      "blocks": [{ "type": "link" }, { "type": "link" }]
+    }
+  ]
+}
+{% endschema %}

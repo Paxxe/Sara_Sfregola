@@ -69,21 +69,21 @@
           "type": "question",
           "settings": {
             "question": "Come scelgo tra un pezzo unico e un capo su ordinazione?",
-            "answer": ""
+            "answer": "<p>Un pezzo unico è una creazione irripetibile. Un capo su ordinazione viene invece realizzato appositamente per te, secondo le caratteristiche indicate nella scheda prodotto.</p>"
           }
         },
         "domanda-1-2": {
           "type": "question",
           "settings": {
-            "question": "Posso personalizzare una creazione?",
-            "answer": ""
+            "question": "È possibile concordare tonalità, misure e lunghezze prima della realizzazione?",
+            "answer": "<p>Sì. Molte creazioni nascono su ordinazione e possono essere valutate in base alle varianti colore disponibili o alle proporzioni desiderate, concordando con l’atelier lunghezze, vestibilità e dettagli artigianali prima di avviare il lavoro.</p>"
           }
         },
         "domanda-1-3": {
           "type": "question",
           "settings": {
-            "question": "Come funziona il preordine?",
-            "answer": ""
+            "question": "Cosa significa «preordine» o «realizzato su ordinazione» nella scheda prodotto?",
+            "answer": "<p>Significa che il capo viene lavorato o rifinito appositamente per l’ordine in base alla taglia o alle specifiche concordate, non prelevato da una produzione industriale in serie. Nella scheda prodotto sono sempre indicati disponibilità, tempi stimati e modalità di acquisto.</p>"
           }
         },
         "gruppo-2": {
@@ -97,21 +97,21 @@
           "type": "question",
           "settings": {
             "question": "Come scelgo la taglia?",
-            "answer": ""
+            "answer": "<p>Le taglie di riferimento vanno dalla 40 alla 46 italiana. Consulta la guida alle taglie nella scheda prodotto. Per misure intermedie o dubbi sulla vestibilità, l’Atelier è a disposizione per una consulenza.</p>"
           }
         },
         "domanda-2-2": {
           "type": "question",
           "settings": {
-            "question": "Ore di manifattura e tempi di realizzazione sono la stessa cosa?",
-            "answer": ""
+            "question": "Taglie standard e tempi di realizzazione sono la stessa cosa?",
+            "answer": "<p>No. La taglia indica le misure di riferimento (ad esempio 40, 42, 44, 46 oppure il percorso Su misura), mentre i tempi di realizzazione dipendono dalla complessità delle lavorazioni manuali (come tombolo, chiacchierino, filet, macramè o spighetta rumena) e dalla confezione in atelier.</p>"
           }
         },
         "domanda-2-3": {
           "type": "question",
           "settings": {
-            "question": "Posso ordinare per una data precisa?",
-            "answer": ""
+            "question": "Posso ordinare per una data precisa (come un matrimonio o una cerimonia)?",
+            "answer": "<p>Puoi indicarci sempre la data dell’evento in fase di richiesta o consulenza: in base ai tempi di lavorazione artigianale e al carico dell’atelier ti confermiamo con trasparenza se è possibile rispettare la scadenza in sicurezza.</p>"
           }
         },
         "gruppo-3": {
@@ -125,21 +125,21 @@
           "type": "question",
           "settings": {
             "question": "In quali Paesi spedite?",
-            "answer": ""
+            "answer": "<p>Paesi serviti e modalità di spedizione: da definire con Sara.</p>"
           }
         },
         "domanda-3-2": {
           "type": "question",
           "settings": {
-            "question": "Come posso custodire il capo?",
-            "answer": ""
+            "question": "Come devo custodire e curare il capo dopo l’acquisto?",
+            "answer": "<p>Ogni creazione va custodita con cura, al riparo da umidità, luce diretta e schiacciamenti (preferibilmente in una custodia traspirante e con carta velina neutra sui merletti e sui ricami). Per il lavaggio e la stiratura attieniti sempre alle indicazioni specifiche riportate nella scheda del capo (in genere pulizia specialistica a secco per i capi sartoriali e i merletti/applicazioni delicate, evitando candeggina, asciugatrice e calore diretto sulle lavorazioni).</p>"
           }
         },
         "domanda-3-3": {
           "type": "question",
           "settings": {
             "question": "Quali sono le condizioni di reso?",
-            "answer": ""
+            "answer": "<p>Le condizioni di reso e diritto di recesso seguono quanto indicato nella policy ufficiale del sito: i capi realizzati su misura o personalizzati su specifica richiesta del cliente seguono le regole previste per i beni confezionati su misura, mentre per gli altri articoli valgono i termini e le tempistiche riportati nella pagina Resi e Rimborsi.</p>"
           }
         }
       },
@@ -160,7 +160,8 @@
       "settings": {
         "anchor": "faq",
         "eyebrow": "DOMANDE FREQUENTI",
-        "heading": "FAQ"
+        "heading": "FAQ",
+        "open": true
       }
     },
     "messaggio": {
@@ -184,8 +185,10 @@
         "show_date": false,
         "label_message": "Messaggio",
         "message_placeholder": "",
-        "submit_label": "Richiedi informazioni ↗",
-        "success_message": "Grazie, abbiamo ricevuto il tuo messaggio. Ti risponderemo al più presto."
+        "submit_label": "Richiedi informazioni",
+        "success_message": "Grazie, abbiamo ricevuto il tuo messaggio. Ti risponderemo al più presto.",
+        "stacked": true,
+        "note": ""
       }
     }
   },

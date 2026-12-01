@@ -10,23 +10,35 @@
 {
   "sections": {
     "apertura": {
-      "type": "atelier-opening",
+      "type": "atelier-hero",
       "settings": {
-        "eyebrow": "THE ATELIER / BARLETTA, ITALIA",
-        "heading": "The Atelier",
-        "lead": "A Barletta, le arti tessili incontrano la <em>modellistica sartoriale.</em>",
-        "image": "shopify://shop_images/hero-cattedrale.webp",
-        "caption": "IL TERRITORIO",
-        "detail_image": "shopify://shop_images/atelier-lavoro.webp"
+        "image": "shopify://shop_images/atelier-lavoro.webp",
+        "eyebrow": "ARTI TESSILI · HAUTE COUTURE",
+        "heading": "L’<em>atelier</em>",
+        "lead": "Il sapere delle mani,||la libertà di <em>creare.</em>",
+        "text": "<p>A Barletta, le arti tessili incontrano la modellistica sartoriale. Un luogo di ricerca e sperimentazione, dove tecniche antiche dialogano con forme contemporanee e ogni creazione prende vita attraverso il gesto, la materia e il tempo.</p>"
       }
     },
-    "storia": {
-      "type": "atelier-story",
+    "stilista": {
+      "type": "atelier-designer",
+      "settings": {
+        "anchor": "stilista",
+        "eyebrow": "SARA SFREGOLA",
+        "heading": "La <em>stilista</em>",
+        "text": "<p>Da oltre trent’anni, Sara Sfregola lavora nel tessile come stilista e modellista. La sua ricerca prende forma nel taglio, nella costruzione dell’abito e nella sperimentazione con le arti tessili.</p><p>Il tombolo, il macramè, il filet e il chiacchierino guidano le scelte di modellistica. Sara studia tagli e proporzioni per dare risalto alle trame, ai rilievi e alle trasparenze. Nascono così opere contemporanee da indossare, pensate per avere una presenza scultorea e per essere vissute con naturalezza.</p>",
+        "link_label": "Scopri le tecniche",
+        "link_url": "/pages/savoir-faire",
+        "image": "shopify://shop_images/atelier-ritratto-7679.webp"
+      }
+    },
+    "percorso": {
+      "type": "atelier-chapters",
       "blocks": {
         "scuola": {
           "type": "chapter",
           "settings": {
-            "heading": "La scuola",
+            "eyebrow": "TRASMETTERE IL SAPERE",
+            "heading": "La <em>scuola</em>",
             "text": "<p>Da più di vent’anni, all’Istituto EVRIAT (SITAM Barletta e Bari), Sara e le sue docenti insegnano tecnica e modellistica. Il lavoro in aula trasmette anche la cura dei dettagli e il valore delle lavorazioni artigianali, che le allieve imparano a reinterpretare nei propri progetti.</p>",
             "link_label": "",
             "link_url": ""
@@ -35,10 +47,11 @@
         "mostre": {
           "type": "chapter",
           "settings": {
-            "heading": "Mostre e riconoscimenti",
-            "text": "<p>CNA Federmoda ha selezionato Sara per <em>Italia è Moda</em> a Montréal, nell’ambito delle Giornate della Moda Italiana nel Mondo. Il suo percorso comprende anche Milano Fashion &amp; Jewels, Sì Sposaitalia e il salone MED Italy a Napoli.</p><p>Alla Fondazione Luciana Matalon di Milano, per <em>Artnovation: Echoes of Renaissance in the Hues of Africa</em>, ha presentato quattro opere di Wearable Art: <em>Metamorfosi</em>, <em>Sole e Terra</em>, <em>Sacerdotessa della Terra</em> e <em>Girasole d’Africa</em>.</p><p>Al Teatro Curci, il progetto <em>Dall’ago all’algoritmo</em> ha ricevuto il secondo premio alla Call for Ideas «Supernova» di TEDxBarletta. Il progetto mette in relazione le lavorazioni sartoriali e la progettazione digitale.</p>",
+            "eyebrow": "UN PERCORSO DI RICERCA",
+            "heading": "Mostre e||<em>riconoscimenti</em>",
+            "text": "<p>CNA Federmoda ha selezionato Sara per <em>Italia è Moda</em> a Montréal, nell’ambito delle Giornate della Moda Italiana nel Mondo. Il suo percorso fieristico comprende Milano Fashion &amp; Jewels, il salone MED Italy a Napoli e diverse edizioni di Sposabella con la propria collezione nuziale.</p><p>Alla Fondazione Luciana Matalon di Milano, per <em>Artnovation: Echoes of Renaissance in the Hues of Africa</em>, ha presentato quattro opere di Wearable Art: <em>Metamorfosi</em>, <em>Sole e Terra</em>, <em>Sacerdotessa della Terra</em> e <em>Girasole d’Africa</em>.</p><p>Al Teatro Curci, il progetto <em>Dall’ago all’algoritmo</em> ha ricevuto il secondo premio alla Call for Ideas «Supernova» di TEDxBarletta. Il progetto mette in relazione le lavorazioni sartoriali e la progettazione digitale.</p>",
             "link_label": "Esplora la pagina Press",
-            "link_url": ""
+            "link_url": "/pages/press"
           }
         }
       },
@@ -47,33 +60,23 @@
         "mostre"
       ],
       "settings": {
-        "anchor": "storia",
-        "image": "shopify://shop_images/atelier-ritratto-7679.webp",
-        "detail_image": "shopify://shop_images/atelier-sara-manichino.webp",
-        "heading": "La stilista",
-        "lead": "Da oltre trent’anni, Sara Sfregola lavora nel tessile come stilista e modellista. La sua ricerca prende forma nel taglio, nella costruzione dell’abito e nella sperimentazione con le arti tessili.",
-        "text": "<p>Il tombolo, il macramè, il filet e il chiacchierino guidano le scelte di modellistica. Sara studia tagli e proporzioni per dare risalto alle trame, ai rilievi e alle trasparenze. Nascono così opere contemporanee da indossare, pensate per avere una presenza scultorea e per essere vissute con naturalezza.</p>",
-        "link_label": "Scopri le tecniche",
-        "link_url": "/pages/savoir-faire"
+        "anchor": "percorso"
       }
     },
     "barletta": {
-      "type": "editorial-atelier",
+      "type": "atelier-place",
       "settings": {
         "anchor": "barletta",
-        "number": "",
-        "eyebrow": "",
-        "heading": "Barletta",
-        "text": "<p>Nella città in cui Sara lavora e insegna, la pietra della cattedrale racconta il legame dell’atelier con la materia e con i saperi del territorio.</p>",
         "image": "shopify://shop_images/hero-cattedrale.webp",
-        "caption": "",
-        "layout": "territory"
+        "heading": "Da Barletta.",
+        "text": "<p>Tra la memoria della pietra, la tradizione e la cultura, un legame indissolubile con il luogo da cui tutto prende forma.</p>"
       }
     }
   },
   "order": [
     "apertura",
-    "storia",
+    "stilista",
+    "percorso",
     "barletta"
   ]
 }

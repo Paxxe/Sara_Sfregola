@@ -1,0 +1,88 @@
+<section
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+  class="atelier-chapters"
+>
+  {%- for block in section.blocks -%}
+    <div class="atelier-chapter" {{ block.shopify_attributes }}>
+      <div class="min-w-0">
+        {%- if block.settings.eyebrow != blank -%}
+          <p class="eyebrow">{{ block.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="atelier-title">{{ block.settings.heading | replace: '||', '<br>' }}</h2>
+      </div>
+      <div class="min-w-0">
+        {%- if block.settings.text != blank -%}
+          <div class="rte atelier-body atelier-body--flush">{{ block.settings.text }}</div>
+        {%- endif -%}
+        {%- if block.settings.link_label != blank -%}
+          <a class="line-link mt-[26px]" href="{{ block.settings.link_url | default: routes.root_url }}">
+            {{- block.settings.link_label }} ↗
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Atelier · Capitoli",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancora (id)",
+      "default": "percorso"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Capitolo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Sopratitolo"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Titolo",
+          "info": "Usa il corsivo per le parole in serif. Scrivi || per andare a capo.",
+          "default": "La <em>scuola</em>"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Testo"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Testo pulsante"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Atelier · Capitoli",
+      "category": "Atelier",
+      "blocks": [
+        { "type": "chapter", "settings": { "eyebrow": "TRASMETTERE IL SAPERE", "heading": "La <em>scuola</em>" } },
+        { "type": "chapter", "settings": { "eyebrow": "UN PERCORSO DI RICERCA", "heading": "Mostre e||<em>riconoscimenti</em>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

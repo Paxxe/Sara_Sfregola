@@ -24,9 +24,12 @@
   <div class="media-hero__overlay" style="opacity: {{ section.settings.overlay | divided_by: 100.0 }};" aria-hidden="true"></div>
 
   <div class="media-hero__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow mb-[22px]">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
     {%- assign heading_tag = 'h2' -%}
     {%- if section.settings.page_heading -%}{%- assign heading_tag = 'h1' -%}{%- endif -%}
-    <{{ heading_tag }} id="Heading-{{ section.id }}" class="media-hero__title">{{ section.settings.heading }}</{{ heading_tag }}>
+    <{{ heading_tag }} id="Heading-{{ section.id }}" class="media-hero__title{% if section.settings.title_sans %} media-hero__title--sans{% endif %}">{{ section.settings.heading }}</{{ heading_tag }}>
     {%- if section.settings.text != blank -%}
       <div class="media-hero__text">{{ section.settings.text }}</div>
     {%- endif -%}
@@ -61,9 +64,20 @@
     },
     {
       "type": "text",
+      "id": "eyebrow",
+      "label": "Sopratitolo"
+    },
+    {
+      "type": "text",
       "id": "heading",
       "label": "Titolo (corsivo serif)",
       "default": "Le arti tessili"
+    },
+    {
+      "type": "checkbox",
+      "id": "title_sans",
+      "label": "Titolo in stampatello (non corsivo)",
+      "default": false
     },
     {
       "type": "richtext",

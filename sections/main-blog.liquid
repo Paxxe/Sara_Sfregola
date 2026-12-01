@@ -1,63 +1,91 @@
-{%- render 'page-heading',
-  eyebrow: section.settings.eyebrow,
-  title: blog.title,
-  italic: section.settings.italic
--%}
-
-{%- if blog.all_tags.size > 0 -%}
-  <nav class="mb-[45px] flex justify-center gap-[22px] overflow-x-auto whitespace-nowrap px-[6%] md:gap-[25px]" aria-label="{{ 'blog.tags' | t }}">
-    <a href="{{ blog.url }}" class="filter-btn"{% if current_tags == blank %} aria-current="true"{% endif %}>{{ 'blog.all' | t }}</a>
-    {%- for tag in blog.all_tags -%}
-      <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="filter-btn"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ tag }}</a>
-    {%- endfor -%}
-  </nav>
+{%- if section.settings.show_heading -%}
+  {%- render 'page-heading',
+    eyebrow: section.settings.eyebrow,
+    title: blog.title,
+    italic: section.settings.italic
+  -%}
 {%- endif -%}
 
-<div class="px-[6%] pb-20 md:pb-[130px]">
+<section class="press-list" aria-label="{{ blog.title | escape }}">
+  {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+    <nav class="press-list__tags" aria-label="{{ 'blog.tags' | t }}">
+      <a href="{{ blog.url }}" class="filter-btn"{% if current_tags == blank %} aria-current="true"{% endif %}>{{ 'blog.all' | t }}</a>
+      {%- for tag in blog.all_tags -%}
+        <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="filter-btn"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ tag }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+
   {%- paginate blog.articles by section.settings.per_page -%}
-    <div class="grid grid-cols-1 gap-y-[55px] md:grid-cols-3 md:gap-x-[4%] md:gap-y-[85px]">
+    <div class="press-list__grid">
       {%- for article in blog.articles -%}
         {%- liquid
-          assign featured = false
-          if forloop.first and paginate.current_page == 1 and section.settings.feature_first
-            assign featured = true
+          assign category = article.tags.first
+          assign place = article.metafields.custom.luogo.value
+          if article.excerpt != blank
+            assign summary = article.excerpt | strip_html | truncatewords: 30
+          else
+            assign summary = article.content | strip_html | truncatewords: 26
           endif
         -%}
-        <article class="{% if featured %}md:col-span-3 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-[6%]{% endif %}">
-          <a href="{{ article.url }}" class="block overflow-hidden bg-mist {% if featured %}aspect-[4/3]{% else %}aspect-[4/5]{% endif %}">
+        <article class="press-card">
+          <a href="{{ article.url }}" class="press-card__media" tabindex="-1" aria-hidden="true">
             {%- if article.image -%}
-              {{ article.image | image_url: width: 1800 | image_tag: class: 'h-full w-full object-cover', widths: '400,600,900,1200,1800', sizes: '(min-width: 721px) 60vw, 100vw', loading: 'lazy' }}
+              {{
+                article.image
+                | image_url: width: 1200
+                | image_tag:
+                  class: 'h-full w-full object-cover',
+                  widths: '400,600,900,1200',
+                  sizes: '(min-width: 721px) 30vw, 100vw',
+                  loading: 'lazy',
+                  alt: article.image.alt | default: article.title
+              }}
             {%- else -%}
-              {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+              <span class="press-card__cover">
+                <span class="eyebrow">SARA SFREGOLA{% if category %} / {{ category | upcase }}{% endif %}</span>
+                <span class="press-card__cover-title">{{ article.title }}</span>
+                {%- if place != blank -%}
+                  <span class="eyebrow">{{ place | upcase }}</span>
+                {%- endif -%}
+              </span>
             {%- endif -%}
           </a>
-          <div class="mt-4 border-t border-line pt-3{% if featured %} md:mt-0 md:border-0 md:pt-0{% endif %}">
-            <p class="eyebrow text-muted">
-              {{- article.published_at | time_tag: format: 'date' -}}
-              {%- if article.tags.size > 0 %} · {{ article.tags.first | upcase }}{% endif -%}
-            </p>
-            <h2 class="mt-2 {% if featured %}text-[32px] md:text-[42px]{% else %}text-[18px] tracking-[-0.3px]{% endif %}">
-              <a href="{{ article.url }}">{{ article.title }}</a>
-            </h2>
-            {%- if featured -%}
-              <div class="mt-[22px] max-w-[430px] leading-[1.9] text-ink-soft">
-                {{ article.excerpt_or_content | strip_html | truncatewords: 40 }}
-              </div>
-              <a href="{{ article.url }}" class="line-link mt-[30px]">{{ 'blog.read' | t }} ↗</a>
+
+          {%- if category -%}
+            <p class="eyebrow press-card__tag">{{ category }}</p>
+          {%- endif -%}
+          <h2 class="press-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+          <p class="press-card__meta">
+            {%- if place != blank -%}
+              {{ place }}
+            {%- else -%}
+              {{ article.published_at | time_tag: format: 'date' }}
             {%- endif -%}
-          </div>
+          </p>
+          {%- if summary != blank -%}
+            <p class="press-card__excerpt">{{ summary }}</p>
+          {%- endif -%}
+          <a href="{{ article.url }}" class="press-card__link">{% if section.settings.read_label != blank %}{{ section.settings.read_label }}{% else %}{{ 'blog.read' | t }}{% endif %}</a>
         </article>
       {%- endfor -%}
     </div>
     {%- render 'pagination', paginate: paginate -%}
   {%- endpaginate -%}
-</div>
+</section>
 
 {% schema %}
 {
   "name": "Blog",
   "tag": "div",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Mostra titolo del blog",
+      "info": "Disattiva se sopra c’è già un hero con il titolo.",
+      "default": false
+    },
     {
       "type": "text",
       "id": "eyebrow",
@@ -72,18 +100,28 @@
     },
     {
       "type": "checkbox",
-      "id": "feature_first",
-      "label": "Primo articolo in evidenza",
-      "default": true
+      "id": "show_tags",
+      "label": "Mostra filtri per tag",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "read_label",
+      "label": "Testo link articolo",
+      "default": "Leggi la storia"
     },
     {
       "type": "range",
       "id": "per_page",
       "label": "Articoli per pagina",
-      "min": 4,
-      "max": 19,
+      "min": 3,
+      "max": 24,
       "step": 3,
-      "default": 10
+      "default": 9
+    },
+    {
+      "type": "paragraph",
+      "content": "Categoria = primo tag dell’articolo. Luogo / data = metafield articolo custom.luogo (testo), altrimenti la data di pubblicazione."
     }
   ]
 }

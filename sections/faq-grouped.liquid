@@ -34,8 +34,8 @@
           <h3 class="faq-grouped__group-title">{{ group.settings.title }}</h3>
           {%- for block in section.blocks offset: start -%}
             {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
-            <details class="accordion" {{ block.shopify_attributes }}>
-              <summary class="gap-5 !text-[13px] leading-[1.7]">{{ block.settings.question }}</summary>
+            <details class="accordion faq-grouped__item"{% if section.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="gap-5 !text-[13px] leading-[1.6]">{{ block.settings.question }}</summary>
               {%- if block.settings.answer != blank -%}
                 <div class="accordion-body">
                   <div class="rte">{{ block.settings.answer }}</div>
@@ -73,6 +73,13 @@
       "id": "heading",
       "label": "Titolo",
       "default": "FAQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "Risposte aperte",
+      "info": "Mostra tutte le risposte già aperte (si possono comunque chiudere).",
+      "default": false
     },
     {
       "type": "paragraph",
