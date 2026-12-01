@@ -175,7 +175,7 @@
             "open": false,
             "source": "metafield",
             "metafield": "",
-            "content": "",
+            "content": "<p>Ogni creazione è realizzata artigianalmente su ordinazione nel nostro atelier, nel rispetto dei tempi e della cura che contraddistinguono l'Alta Moda. </p><p>I tempi di realizzazione e consegna variano in base alla complessità delle lavorazioni artigianali e alle eventuali personalizzazioni richieste, e vengono confermati al momento dell'ordine.</p>",
             "description_fallback": false,
             "popup_page": "",
             "popup_label": "",
@@ -190,7 +190,7 @@
             "open": false,
             "source": "text",
             "metafield": "",
-            "content": "",
+            "content": "<p>Pagamenti sicuri tramite i circuiti accettati sullo store. Spedizione assicurata con corriere espresso in Italia e all'Estero. Ai sensi dell'art. 59, lett. c) del Codice del Consumo (D.Lgs. 206/2005), il diritto di recesso è escluso per i capi confezionati su misura o chiaramente personalizzati su richiesta del cliente.</p>",
             "description_fallback": false,
             "popup_page": "",
             "popup_label": "",
