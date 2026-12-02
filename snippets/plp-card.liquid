@@ -24,7 +24,7 @@
 <article class="min-w-0">
   <div class="group relative">
     {%- if has_swiper -%}
-      <card-swiper class="relative block aspect-[3/4] overflow-hidden bg-[#e9e4dc]">
+      <card-swiper class="relative block overflow-hidden bg-[#e9e4dc]" style="aspect-ratio: {{ card_images.first.aspect_ratio | default: 0.75 }};">
         <div class="card-swiper__track" data-swiper-track>
           {%- for media in card_images limit: 2 -%}
             <a
@@ -37,7 +37,7 @@
                 media
                 | image_url: width: 1000
                 | image_tag:
-                  class: 'h-full w-full object-cover object-center',
+                  class: 'h-full w-full object-contain object-center',
                   widths: '300,450,600,800,1000',
                   sizes: '(min-width: 721px) 25vw, 50vw',
                   loading: card_loading,
@@ -56,13 +56,13 @@
         </span>
       </card-swiper>
     {%- else -%}
-      <a href="{{ product.url }}" class="relative block aspect-[3/4] overflow-hidden bg-[#e9e4dc] hover:opacity-100" tabindex="-1" aria-hidden="true">
+      <a href="{{ product.url }}" class="relative block overflow-hidden bg-[#e9e4dc] hover:opacity-100{% unless product.featured_media %} aspect-[3/4]{% endunless %}" tabindex="-1" aria-hidden="true">
         {%- if product.featured_media -%}
           {{
             product.featured_media
             | image_url: width: 1000
             | image_tag:
-              class: 'h-full w-full object-cover object-center transition-transform duration-[600ms] group-hover:scale-[1.025]',
+              class: 'block h-auto w-full transition-transform duration-[600ms] group-hover:scale-[1.025]',
               widths: '300,450,600,800,1000',
               sizes: '(min-width: 721px) 25vw, 50vw',
               loading: card_loading,
