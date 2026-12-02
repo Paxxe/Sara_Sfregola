@@ -17,7 +17,7 @@
           "settings": {
             "source": "type",
             "metafield": "custom.linea",
-            "text": "COUTURE"
+            "text": "{{ product.metafields.custom.categoria.value }}"
           }
         },
         "title": {
@@ -30,14 +30,14 @@
           "type": "subtitle",
           "settings": {
             "metafield": "",
-            "fallback": "{{ product.metafields.custom.descrizione_breve | metafield_tag }}"
+            "fallback": "{{ product.metafields.custom.sottotitolo | metafield_tag }}"
           }
         },
         "opening_HTcjch": {
           "type": "opening",
           "settings": {
-            "metafield": "custom.incipit",
-            "text": "rgerdger"
+            "metafield": "<p>custom.incipit</p>",
+            "text": "{{ product.metafields.custom.descrizione_breve | metafield_tag }}"
           }
         },
         "hours": {
