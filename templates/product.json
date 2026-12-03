@@ -48,7 +48,7 @@
             "note_key": "",
             "note": "",
             "text_key": "",
-            "text": "Il disegno prende forma sul tombolo, nell’intreccio paziente dei fuselli. È questo tempo a rendere ogni creazione irripetibile."
+            "text": ""
           }
         },
         "price": {
@@ -244,7 +244,7 @@
         "crop_details": false,
         "show_captions": true,
         "enable_zoom": true,
-        "show_craft": true,
+        "show_craft": false,
         "craft_image": "shopify://shop_images/11_copia.jpg",
         "craft_eyebrow": "IL TEMPO DELLE MANI",
         "craft_heading": "Dentro la",
