@@ -399,5 +399,129 @@
         }
       }
     }
+  },
+  "products": {
+    "hours_unit": "hours",
+    "add_to_cart": "Add to cart",
+    "unavailable": "Not available",
+    "related_empty": "Upcoming matches.",
+    "zoom_open": "Enlarge image",
+    "zoom_title": "Images of Creation",
+    "zoom_hint": "Click on the image to enlarge",
+    "zoom_previous": "Previous image",
+    "zoom_next": "Next image",
+    "whatsapp_message": "Good morning, I would like some information about {{ product }}.",
+    "measures_missing": "Enter your measurements to continue.",
+    "measures_edit": "Edit",
+    "measures_confirm": "Confirm the measurements",
+    "hint_bust": "At the widest point, with the horizontal meter.",
+    "hint_waist": "To natural living.",
+    "hint_hips": "At the widest point of the pelvis.",
+    "hint_height": "Without shoes."
+  },
+  "collections": {
+    "breadcrumb": "Route",
+    "home": "HOME",
+    "count": {
+      "one": "{{ count }} creation",
+      "other": "{{ count }} creations"
+    },
+    "filter_and_sort": "Filter and sort",
+    "sort_by": "Sort by",
+    "price_from": "From (€)",
+    "price_to": "A (€)",
+    "apply": "Apply",
+    "clear_all": "Remove filters",
+    "empty": "No creations match the selection.",
+    "pagination": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "home_label": "Home",
+    "categories": "Creation Categories",
+    "catalogue": "Catalog",
+    "filter": "Filter",
+    "discover": "Discover {{ title }}"
+  },
+  "contact": {
+    "name": "First and last name",
+    "email": "Email",
+    "phone": "Phone",
+    "event_date": "Event date",
+    "request_type": "Request type",
+    "message": "Tell us your project"
+  },
+  "cart": {
+    "product": "Creation",
+    "quantity": "Quantity",
+    "total": "Total",
+    "remove": "Remove",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "continue": "Continue shopping",
+    "summary": "SUMMARY",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes included. Shipping and discounts calculated at checkout.",
+    "checkout": "Proceed to purchase",
+    "update": "Update",
+    "empty": "Your cart is empty. Every creation is born from the hands of the atelier: discover the one designed for you.",
+    "explore": "Explore the creations",
+    "header_label": "Cart",
+    "drawer_title": "YOUR CART",
+    "drawer_empty": "The cart is empty.",
+    "view": "View cart"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search for a creation, a technique…",
+    "submit": "Search",
+    "results_for": "Results for “{{ terms }}”",
+    "count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "no_results": "No results. Try another word or explore the creations.",
+    "other_results": "PAGES AND ARTICLES",
+    "article": "ARTICLE",
+    "page": "PAGE"
+  },
+  "blog": {
+    "tags": "Topics",
+    "all": "Everyone",
+    "read": "Read the article",
+    "by": "by {{ author }}",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back to the journal",
+    "comments": {
+      "one": "{{ count }} COMMENT",
+      "other": "{{ count }} COMMENTS"
+    },
+    "leave_comment": "LEAVE A COMMENT",
+    "comment": "Comment",
+    "post": "Publish",
+    "comment_moderated": "Thank you, the comment will be published after approval.",
+    "comment_posted": "Thank you, the comment has been published."
+  },
+  "password": {
+    "owner": "Are you the store owner? Log in",
+    "label": "Password",
+    "enter": "Come in"
+  },
+  "gift_card": {
+    "title": "Gift card",
+    "initial_value": "Initial value {{ value }}",
+    "disabled": "This gift card is no longer valid.",
+    "expires_on": "Valid until {{ date }}",
+    "code": "Gift card code",
+    "shop": "Go to the atelier",
+    "print": "Print"
+  },
+  "customer": {
+    "account": "Account",
+    "login_title": "Sign in",
+    "password": "Password",
+    "forgot_password": "Forgotten password?",
+    "sign_in": "Sign in",
+    "no_account": "Don't have an account?"
   }
 }
