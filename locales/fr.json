@@ -1,0 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "previous": "Images précédentes",
+      "next": "Images suivantes",
+      "pause": "Désactiver l’animation",
+      "play": "Activer l'animation"
+    },
+    "featured_creations": {
+      "categories": "Catégories",
+      "empty": "Aucune création dans cette catégorie.",
+      "placeholder_title": "Création 0{{ number }}",
+      "placeholder_meta": "Heures de fabrication et prix à insérer",
+      "hours": {
+        "one": "{{ count }} heure de fabrication",
+        "other": "{{ count }} heures de fabrication"
+      }
+    }
+  },
+  "general": {
+    "close": "Fermer",
+    "back_to_top": "Haut de page",
+    "back_home": "Retour à l'accueil"
+  },
+  "accessibility": {
+    "skip_to_content": "Aller au contenu"
+  },
+  "header": {
+    "main_nav": "Navigation principale",
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "discover_all": "Tout découvrir"
+  },
+  "products": {
+    "sold_out": "Épuisé",
+    "unique_piece": "Pièce unique",
+    "from_price": "à partir de {{ price }}",
+    "all": "Créations",
+    "hours_unit": "heures",
+    "add_to_cart": "Ajouter au panier",
+    "unavailable": "Indisponible",
+    "related_empty": "Associations à venir.",
+    "zoom_open": "Agrandir l'image",
+    "zoom_title": "Images de la création",
+    "zoom_hint": "Cliquez sur l’image pour l’agrandir",
+    "zoom_previous": "Image précédente",
+    "zoom_next": "Image suivante",
+    "whatsapp_message": "Bonjour, je souhaiterais des informations sur {{ product }}.",
+    "measures_missing": "Saisissez vos mesures pour continuer.",
+    "measures_edit": "Modifier",
+    "measures_confirm": "Confirme les mesures",
+    "hint_bust": "Au point le plus large, avec le mètre horizontal.",
+    "hint_waist": "À la vie naturelle.",
+    "hint_hips": "Au point le plus large du bassin.",
+    "hint_height": "Sans chaussures."
+  },
+  "collections": {
+    "breadcrumb": "Cheminement",
+    "home": "ACCUEIL",
+    "count": {
+      "one": "{{ count }} création",
+      "other": "{{ count }} créations"
+    },
+    "filter_and_sort": "Filtrer et trier",
+    "sort_by": "Trier par",
+    "price_from": "À partir de (€)",
+    "price_to": "A (€)",
+    "apply": "Appliquer",
+    "clear_all": "Supprimer les filtres",
+    "empty": "Aucune création ne correspond à la sélection.",
+    "pagination": "Pages",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "home_label": "Accueil",
+    "categories": "Catégories des créations",
+    "catalogue": "Catalogue",
+    "filter": "Filtrer",
+    "discover": "Découvrez {{ title }}"
+  },
+  "contact": {
+    "name": "Nom et prénom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "event_date": "Date de l’événement",
+    "request_type": "Type de demande",
+    "message": "Parlez-nous de votre projet"
+  },
+  "cart": {
+    "product": "Création",
+    "quantity": "Quantité",
+    "total": "Total",
+    "remove": "Supprimer",
+    "decrease": "Diminuer la quantité",
+    "increase": "Augmenter la quantité",
+    "continue": "Continuer vos achats",
+    "summary": "RÉCAPITULATIF",
+    "subtotal": "Sous-total",
+    "taxes_note": "Taxes incluses. Frais d'expédition et remises calculés lors du paiement.",
+    "checkout": "Procéder à l’achat",
+    "update": "Mettre à jour",
+    "empty": "Le panier est vide. Chaque création naît des mains de l’atelier : découvrez celle qui a été pensée pour vous.",
+    "explore": "Explore les créations",
+    "header_label": "Panier",
+    "drawer_title": "VOTRE PANIER",
+    "drawer_empty": "Le panier est vide.",
+    "view": "Voir le panier"
+  },
+  "search": {
+    "label": "Rechercher",
+    "placeholder": "Recherchez une création, une technique…",
+    "submit": "Rechercher",
+    "results_for": "Résultats pour “{{ terms }}”",
+    "count": {
+      "one": "{{ count }} résultat",
+      "other": "{{ count }} résultats"
+    },
+    "no_results": "Aucun résultat. Essayez un autre mot ou explorez les créations.",
+    "other_results": "PAGES ET ARTICLES",
+    "article": "ARTICLE",
+    "page": "PAGE"
+  },
+  "blog": {
+    "tags": "Sujets",
+    "all": "Tous",
+    "read": "Lis l’article",
+    "by": "par {{ author }}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "back": "Retour au journal",
+    "comments": {
+      "one": "{{ count }} COMMENTAIRE"
+    }
+  }
+}

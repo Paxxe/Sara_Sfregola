@@ -12,11 +12,12 @@
     "hero": {
       "type": "media-hero",
       "settings": {
+        "video": "shopify://files/videos/VID_20261117_030120_680_bsl.mov",
         "overlay": 40,
         "eyebrow": "IL MONDO DELL’ATELIER",
         "heading": "Press",
         "title_sans": true,
-        "text": "<p>Storie, incontri e pubblicazioni<br>che raccontano il nostro <em>lavoro.</em></p>",
+        "text": "<p>Storie, incontri e pubblicazioni<br/>che raccontano il nostro <em>lavoro.</em></p>",
         "page_heading": true
       }
     },
@@ -24,6 +25,8 @@
       "type": "main-blog",
       "settings": {
         "show_heading": false,
+        "eyebrow": "JOURNAL",
+        "italic": "dall’atelier.",
         "show_tags": false,
         "read_label": "Leggi la storia",
         "per_page": 9
