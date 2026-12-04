@@ -4,6 +4,19 @@
   if footer_svg == blank
     assign footer_svg_class = 'brightness-0 invert'
   endif
+
+  assign show_country = false
+  if section.settings.show_country and localization.available_countries.size > 1
+    assign show_country = true
+  endif
+  assign show_language = false
+  if section.settings.show_language and localization.available_languages.size > 1
+    assign show_language = true
+  endif
+  assign show_localization = false
+  if show_country or show_language
+    assign show_localization = true
+  endif
 -%}
 <footer class="bg-forest px-[5%] pb-6 pt-[75px] text-cloud">
   <div>
@@ -40,9 +53,106 @@
     {%- for link in section.settings.secondary_menu.links -%}
       <a href="{{ link.url }}">{{ link.title }}</a>
     {%- endfor -%}
+    {%- if show_localization -%}
+      <button
+        type="button"
+        class="uppercase tracking-[1px] underline-offset-2 hover:underline"
+        data-dialog-open="LocalizationDrawer"
+        aria-haspopup="dialog"
+      >
+        {%- if show_country -%}
+          {{ localization.country.name }} ({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})
+        {%- endif -%}
+        {%- if show_country and show_language %} · {% endif -%}
+        {%- if show_language -%}
+          {{ localization.language.endonym_name | capitalize }}
+        {%- endif -%}
+      </button>
+    {%- endif -%}
     <a href="#MainContent" aria-label="{{ 'general.back_to_top' | t }}">↑</a>
   </div>
 </footer>
+
+{%- if show_localization -%}
+  <dialog
+    id="LocalizationDrawer"
+    class="drawer m-0 ml-auto h-[100svh] max-h-none w-[min(440px,100vw)] max-w-none border-0 bg-paper p-0 font-manrope text-ink"
+    aria-labelledby="LocalizationDrawerTitle"
+  >
+    {%- form 'localization', id: 'FooterLocalizationForm', class: 'flex h-full flex-col', data-localization-form: '' -%}
+      <div class="flex items-center justify-between border-b border-line px-6 py-[22px]">
+        <h2 id="LocalizationDrawerTitle" class="eyebrow">{{ 'localization.title' | t }}</h2>
+        <button type="button" class="text-[30px] leading-none" aria-label="{{ 'general.close' | t }}" data-dialog-close>×</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 pb-8">
+        {%- if show_language -%}
+          <fieldset class="border-b border-line py-6">
+            <legend class="eyebrow mb-4 pt-6">{{ 'localization.language' | t }}</legend>
+            <div class="flex flex-wrap gap-2">
+              {%- for language in localization.available_languages -%}
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="language_code"
+                    value="{{ language.iso_code }}"
+                    class="peer sr-only"
+                    lang="{{ language.iso_code }}"
+                    {% if language.iso_code == localization.language.iso_code %}checked{% endif %}
+                  >
+                  <span class="block rounded-full border border-pill px-4 py-[7px] text-[13px] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+                    {{- language.endonym_name | capitalize -}}
+                  </span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- else -%}
+          <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
+        {%- endif -%}
+
+        {%- if show_country -%}
+          <fieldset class="py-6">
+            <legend class="eyebrow mb-4 pt-6">{{ 'localization.country' | t }}</legend>
+            {%- if localization.available_countries.size > 8 -%}
+              <input
+                type="search"
+                class="mb-3 w-full border-0 border-b border-line bg-transparent px-0 py-2 text-[14px] placeholder:text-muted focus:border-ink focus:outline-none focus:ring-0"
+                placeholder="{{ 'localization.search' | t }}"
+                aria-label="{{ 'localization.search' | t }}"
+                autocomplete="off"
+                data-localization-search
+              >
+            {%- endif -%}
+            <ul>
+              {%- for country in localization.available_countries -%}
+                <li data-country-name="{{ country.name | downcase | escape }}">
+                  <label class="flex cursor-pointer items-center justify-between gap-4 border-b border-line py-[14px] text-[13px]">
+                    <span class="flex items-center gap-3">
+                      <input
+                        type="radio"
+                        name="country_code"
+                        value="{{ country.iso_code }}"
+                        class="h-[14px] w-[14px] accent-ink"
+                        {% if country.iso_code == localization.country.iso_code %}checked{% endif %}
+                      >
+                      {{ country.name }}
+                    </span>
+                    <span class="shrink-0 text-[12px] text-muted">
+                      {{- country.currency.iso_code }} {{ country.currency.symbol -}}
+                    </span>
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </fieldset>
+        {%- else -%}
+          <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+        {%- endif -%}
+      </div>
+    {%- endform -%}
+  </dialog>
+{%- endif -%}
 
 {% schema %}
 {
@@ -76,6 +186,24 @@
       "id": "note",
       "label": "Nota",
       "default": "BOZZA GRAFICA · CONTENUTI DA DEFINIRE"
+    },
+    {
+      "type": "header",
+      "content": "Paese e lingua"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country",
+      "label": "Mostra selettore paese/valuta",
+      "info": "Visibile solo se in Markets sono attivi più paesi.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "Mostra selettore lingua",
+      "info": "Visibile solo se sono pubblicate più lingue.",
+      "default": true
     }
   ]
 }

@@ -877,6 +877,24 @@
     }
   });
 
+  /* ---------- Footer: drawer paese / lingua ---------- */
+  document.addEventListener('change', (e) => {
+    const form = e.target.closest('[data-localization-form]');
+    if (!form || e.target.type !== 'radio') return;
+    form.requestSubmit ? form.requestSubmit() : form.submit();
+  });
+
+  document.addEventListener('input', (e) => {
+    if (!e.target.matches('[data-localization-search]')) return;
+    const q = e.target.value.trim().toLowerCase();
+    e.target
+      .closest('fieldset')
+      .querySelectorAll('[data-country-name]')
+      .forEach((li) => {
+        li.hidden = q !== '' && !li.dataset.countryName.includes(q);
+      });
+  });
+
   // Riapre il modale dopo l'invio del modulo (conferma o errori)
   if (!window.Shopify?.designMode) {
     document.querySelectorAll('dialog').forEach((dialog) => {
