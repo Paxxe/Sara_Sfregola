@@ -396,7 +396,153 @@
         },
         "location_far_away": {
           "many": "%{count} locations with your item"
+        },
+        "toggle_more_locations": {
+          "many": "%{count} other locations"
+        },
+        "pickup_unavailable_banner_title": {
+          "many": "No locations with your items"
+        },
+        "pickup_unavailable_banner_title_with_country": {
+          "many": "No locations in %{country} with your items"
+        },
+        "location_information_far_away_one_item": {
+          "many": "There are %{count} locations with the item"
+        },
+        "location_information_far_away_other_items": {
+          "many": "There are %{count} locations with the items"
+        },
+        "location_nearby_one_item": {
+          "many": "There are %{count} nearby locations with the item"
+        },
+        "location_nearby_other_items": {
+          "many": "There are %{count} nearby locations with the items"
+        },
+        "location_nearby_short_one_item": {
+          "many": "%{count} nearby locations with the item"
+        },
+        "location_nearby_short_other_items": {
+          "many": "%{count} nearby locations with the items"
+        },
+        "location_far_away_one_item": {
+          "many": "%{count} locations with the item"
+        },
+        "location_far_away_other_items": {
+          "many": "%{count} locations with the items"
+        },
+        "stock_details": {
+          "ship_separately": {
+            "many": "They will be shipped separately"
+          },
+          "remove_items": {
+            "many": "They will be removed from the order"
+          }
+        },
+        "unavailable_item_count": {
+          "many": "%{count} items unavailable"
+        },
+        "ship_separately_notice": {
+          "many": "%{count} items will be shipped separately"
+        },
+        "stock_details_modal": {
+          "can_ship_description": {
+            "many": "These items are out of stock at the selected pickup location."
+          },
+          "cannot_ship_description": {
+            "many": "These items are out of stock at the selected pickup location and cannot be shipped."
+          }
+        },
+        "stock_details_banner": {
+          "heading": {
+            "many": "%{count} items are not available for pickup at %{location}"
+          },
+          "ship_separately": {
+            "many": "ship them separately"
+          },
+          "select_location_or_remove_items": {
+            "many": "Select another pickup location or remove them."
+          },
+          "ship_items_separately": {
+            "many": "Ship the items separately"
+          },
+          "select_location_or_ship_separately": {
+            "many": "Select another pickup location or ship them separately."
+          }
+        },
+        "bundle_removal_modal": {
+          "message": {
+            "many": "{{items}} are part of {{bundle}}. The bundle items will also be removed."
+          }
+        },
+        "available_item_count": {
+          "many": "%{available} items available on %{count}"
+        },
+        "available_of_item_count": {
+          "many": "%{available} out of %{count} items"
         }
+      },
+      "split_delivery": {
+        "inventory_issue_banner": {
+          "heading": {
+            "cannot_be_picked_up": {
+              "many": "%{count} items cannot be picked up"
+            },
+            "cannot_be_shipped": {
+              "many": "%{count} items cannot be shipped"
+            }
+          },
+          "remove_item": {
+            "many": "remove items"
+          },
+          "ship_separately": {
+            "many": "Ship them separately"
+          },
+          "pick_them_up_in_store": {
+            "many": "Pick them up in store"
+          },
+          "remove_item_only": {
+            "many": "Remove items"
+          }
+        },
+        "pickup_items_count": {
+          "many": "Withdraw %{count} items"
+        },
+        "ship_items_count": {
+          "many": "Ship %{count} items"
+        },
+        "items_count": {
+          "many": "%{count} items"
+        },
+        "delivery_updated_toast": {
+          "shipping": {
+            "many": "{{count}} items have been moved to shipping."
+          },
+          "removal": {
+            "many": "{{count}} items have been removed."
+          }
+        }
+      },
+      "merchandise_unavailable_in_buyer_location": {
+        "remove_items_action": {
+          "many": "remove unavailable items"
+        }
+      },
+      "review_address_modal": {
+        "subtitle": {
+          "many": "This order will be shipped to an address provided by {{merchant}}. Select a shipping address."
+        }
+      }
+    },
+    "notices": {
+      "order": {
+        "cancel_reason": {
+          "many": "Other"
+        }
+      }
+    },
+    "page_titles": {
+      "search_results": {
+        "many": "Search: %{count} results found for \"%{terms}\""
       }
     }
   },
@@ -417,7 +563,11 @@
     "hint_bust": "At the widest point, with the horizontal meter.",
     "hint_waist": "To natural living.",
     "hint_hips": "At the widest point of the pelvis.",
-    "hint_height": "Without shoes."
+    "hint_height": "Without shoes.",
+    "sold_out": "Sold out",
+    "unique_piece": "One of a kind",
+    "from_price": "from {{ price }}",
+    "all": "Creations"
   },
   "collections": {
     "breadcrumb": "Route",
@@ -522,6 +672,254 @@
     "password": "Password",
     "forgot_password": "Forgotten password?",
     "sign_in": "Sign in",
-    "no_account": "Don't have an account?"
+    "no_account": "Don't have an account?",
+    "create_account": "Create an account",
+    "have_account": "Already have an account?",
+    "recover_title": "Recover the password",
+    "recover_text": "We’ll send you an email to set up a new password.",
+    "recover_success": "We have sent you an email with instructions.",
+    "send": "Send",
+    "back_to_login": "Back to login",
+    "guest": "Continue as a guest",
+    "register_title": "Create an account",
+    "first_name": "Name",
+    "last_name": "Surname",
+    "accepts_marketing": "I would like to receive updates on the atelier’s new creations.",
+    "welcome": "Hi, {{ name }}",
+    "orders": "YOUR ORDERS",
+    "order": "Order",
+    "date": "Date",
+    "status": "State",
+    "no_orders": "You haven't placed any orders yet.",
+    "details": "YOUR DATA",
+    "addresses": "Addresses",
+    "logout": "Exit",
+    "cancelled": "Order cancelled on {{ date }}",
+    "shipped": "Shipped on",
+    "tracking": "Track the shipment",
+    "shipping_address": "SHIPPING ADDRESS",
+    "billing_address": "BILLING ADDRESS",
+    "back_to_account": "Back to account",
+    "default": "DEFAULT",
+    "edit": "Edit",
+    "delete": "Delete",
+    "delete_confirm": "Do you want to delete this address?",
+    "edit_address": "Change address",
+    "add_address": "Add an address",
+    "save": "Save",
+    "company": "Company",
+    "address1": "Address",
+    "address2": "Apartment, staircase, interior",
+    "city": "City",
+    "zip": "ZIP CODE",
+    "country": "Country",
+    "province": "Province",
+    "set_default": "Set as default address",
+    "activate_title": "Activate your account",
+    "activate_text": "Choose a password to access your account.",
+    "password_confirm": "Confirm password",
+    "activate": "Activate account",
+    "decline": "Decline the invitation",
+    "reset_title": "New password",
+    "reset_text": "Set a new password for your account.",
+    "reset": "Save the password"
+  },
+  "customer_accounts": {
+    "navigation_and_structure": {
+      "store_credit_multi_currency_accessibility_label": {
+        "many": "{{formattedBalance}} and store credit in {{count}} other currencies"
+      }
+    },
+    "orders": {
+      "order_status": {
+        "delivered_description_gift_card": {
+          "many": "Gift cards sent via email."
+        },
+        "confirmed_gift_card_additional_description": {
+          "many": "Each gift voucher will be sent in a separate email."
+        },
+        "delivered_description_gift_card_text": {
+          "many": "The gift cards have been sent via message."
+        },
+        "confirmed_gift_card_additional_description_text": {
+          "many": "Each gift voucher will be sent in a separate message."
+        },
+        "gift_resend_success": {
+          "many": "Gift cards resent"
+        },
+        "gift_resend_failure": {
+          "many": "There was an issue with resending the gift cards. Please try again or contact us."
+        },
+        "tracking_number": {
+          "many": "Tracking numbers"
+        },
+        "gift_card_resend_button": {
+          "many": "Resend gift vouchers"
+        },
+        "fulfillment_tracking": {
+          "gift_card_sent_to_recipient": {
+            "many": "The gift cards have been sent to the recipients."
+          }
+        }
+      },
+      "buy_again_review": {
+        "unavailable_in_market": {
+          "body": {
+            "many": "All items have been added to the cart, except the following, which are not available in your country or geographic area"
+          },
+          "none_body": {
+            "many": "These items are not available in your country or geographic area"
+          },
+          "heading": {
+            "many": "Some items are not available"
+          },
+          "heading_no_cart": {
+            "many": "Items not available"
+          }
+        },
+        "item_count": {
+          "many": "{{count}} items"
+        }
+      }
+    },
+    "order_details": {
+      "image_gallery": {
+        "additional_items": {
+          "many": "+ {{count}} additional items"
+        }
+      },
+      "edit_summary": {
+        "updated_count": {
+          "many": "The order has been updated {{count}} times"
+        }
+      },
+      "subtotal_label_with_quantity": {
+        "many": "Subtotal · {{count}} items"
+      },
+      "discount_order_stacking": {
+        "many": "Order discounts"
+      }
+    },
+    "B2B": {
+      "orders": {
+        "draft_order_list": {
+          "pending_tab_accessibility_label": {
+            "pending_orders": {
+              "many": "You have {{count}} pending orders"
+            }
+          }
+        }
+      },
+      "draft_order_details": {
+        "payment_status": {
+          "pending": {
+            "banner_overdue": {
+              "many": "The payment is {{count}} days overdue"
+            },
+            "banner_due": {
+              "many": "The payment expires in {{count}} days"
+            },
+            "banner_overdue_for_single_fulfillment": {
+              "many": "The payment of {{amount}} is {{count}} days overdue. {{link}}"
+            }
+          }
+        }
+      }
+    },
+    "errors": {
+      "banner_title": {
+        "many": "{{count}} errors occurred"
+      }
+    },
+    "payment_methods": {
+      "add_payment_method": {
+        "subscription_contracts": {
+          "more_items": {
+            "many": "{{count}} other products"
+          },
+          "product_count": {
+            "many": "{{count}} products"
+          }
+        }
+      }
+    },
+    "ui_components": {
+      "autocompleteOptionsAvailable": {
+        "many": "{{count}} items available"
+      },
+      "mapClusterTitle": {
+        "many": "Grouping of {{number}} indicators"
+      }
+    },
+    "date": {
+      "humanize": {
+        "lessThanOneHourAgo": {
+          "many": "{{count}} minutes ago"
+        }
+      }
+    },
+    "returns_and_cancellations": {
+      "request_withdrawal_page": {
+        "review_changes_modal": {
+          "items_to_cancel": {
+            "many": "{{count}} items to cancel"
+          },
+          "items_to_return": {
+            "many": "{{count}} items to return"
+          }
+        },
+        "line_items": {
+          "ineligible_items": {
+            "many": "{{count}} ineligible items"
+          }
+        }
+      },
+      "estimated_refund_summary_card": {
+        "subtotal_with_count": {
+          "many": "Subtotal · {{count}} items"
+        },
+        "item_selected": {
+          "many": "{{count}} items"
+        }
+      }
+    }
+  },
+  "sections": {
+    "hero": {
+      "previous": "Previous images",
+      "next": "Subsequent images",
+      "pause": "Disable animation",
+      "play": "Enable animation"
+    },
+    "featured_creations": {
+      "categories": "Categories",
+      "empty": "No creations in this category.",
+      "placeholder_title": "Creation 0{{ number }}",
+      "placeholder_meta": "Manufacturing hours and price to be entered",
+      "hours": {
+        "one": "{{ count }} hour of manufacturing",
+        "other": "{{ count }} hours of manufacturing"
+      }
+    }
+  },
+  "general": {
+    "close": "Close",
+    "back_to_top": "Go back up",
+    "back_home": "Back to home"
+  },
+  "localization": {
+    "title": "Country and language",
+    "country": "Country / currency",
+    "language": "Language",
+    "search": "Search country"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "header": {
+    "main_nav": "Main navigation",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "discover_all": "Discover everything"
   }
 }
