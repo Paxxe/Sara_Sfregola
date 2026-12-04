@@ -17,7 +17,7 @@
     "title": "Paese e lingua",
     "country": "Paese / valuta",
     "language": "Lingua",
-    "search": "Cerca paese"
+    "submit": "Aggiorna"
   },
   "accessibility": {
     "skip_to_content": "Vai al contenuto"

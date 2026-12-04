@@ -79,76 +79,48 @@
     class="drawer m-0 ml-auto h-[100svh] max-h-none w-[min(440px,100vw)] max-w-none border-0 bg-paper p-0 font-manrope text-ink"
     aria-labelledby="LocalizationDrawerTitle"
   >
-    {%- form 'localization', id: 'FooterLocalizationForm', class: 'flex h-full flex-col', data-localization-form: '' -%}
+    {%- form 'localization', id: 'FooterLocalizationForm', class: 'flex h-full flex-col' -%}
       <div class="flex items-center justify-between border-b border-line px-6 py-[22px]">
         <h2 id="LocalizationDrawerTitle" class="eyebrow">{{ 'localization.title' | t }}</h2>
         <button type="button" class="text-[30px] leading-none" aria-label="{{ 'general.close' | t }}" data-dialog-close>×</button>
       </div>
 
-      <div class="flex-1 overflow-y-auto px-6 pb-8">
+      <div class="flex-1 overflow-y-auto px-6 pb-8 pt-2">
         {%- if show_language -%}
-          <fieldset class="border-b border-line py-6">
-            <legend class="eyebrow mb-4 pt-6">{{ 'localization.language' | t }}</legend>
-            <div class="flex flex-wrap gap-2">
+          <label class="block">
+            <span class="field-label">{{ 'localization.language' | t }}</span>
+            <select class="field cursor-pointer" name="language_code">
               {%- for language in localization.available_languages -%}
-                <label class="cursor-pointer">
-                  <input
-                    type="radio"
-                    name="language_code"
-                    value="{{ language.iso_code }}"
-                    class="peer sr-only"
-                    lang="{{ language.iso_code }}"
-                    {% if language.iso_code == localization.language.iso_code %}checked{% endif %}
-                  >
-                  <span class="block rounded-full border border-pill px-4 py-[7px] text-[13px] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
-                    {{- language.endonym_name | capitalize -}}
-                  </span>
-                </label>
+                <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                  {{- language.endonym_name | capitalize -}}
+                </option>
               {%- endfor -%}
-            </div>
-          </fieldset>
+            </select>
+          </label>
         {%- else -%}
           <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
         {%- endif -%}
 
         {%- if show_country -%}
-          <fieldset class="py-6">
-            <legend class="eyebrow mb-4 pt-6">{{ 'localization.country' | t }}</legend>
-            {%- if localization.available_countries.size > 8 -%}
-              <input
-                type="search"
-                class="mb-3 w-full border-0 border-b border-line bg-transparent px-0 py-2 text-[14px] placeholder:text-muted focus:border-ink focus:outline-none focus:ring-0"
-                placeholder="{{ 'localization.search' | t }}"
-                aria-label="{{ 'localization.search' | t }}"
-                autocomplete="off"
-                data-localization-search
-              >
-            {%- endif -%}
-            <ul>
+          <label class="block">
+            <span class="field-label">{{ 'localization.country' | t }}</span>
+            <select class="field cursor-pointer" name="country_code">
               {%- for country in localization.available_countries -%}
-                <li data-country-name="{{ country.name | downcase | escape }}">
-                  <label class="flex cursor-pointer items-center justify-between gap-4 border-b border-line py-[14px] text-[13px]">
-                    <span class="flex items-center gap-3">
-                      <input
-                        type="radio"
-                        name="country_code"
-                        value="{{ country.iso_code }}"
-                        class="h-[14px] w-[14px] accent-ink"
-                        {% if country.iso_code == localization.country.iso_code %}checked{% endif %}
-                      >
-                      {{ country.name }}
-                    </span>
-                    <span class="shrink-0 text-[12px] text-muted">
-                      {{- country.currency.iso_code }} {{ country.currency.symbol -}}
-                    </span>
-                  </label>
-                </li>
+                <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                  {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                </option>
               {%- endfor -%}
-            </ul>
-          </fieldset>
+            </select>
+          </label>
         {%- else -%}
           <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
         {%- endif -%}
+      </div>
+
+      <div class="border-t border-line px-6 pb-6 pt-5">
+        <button type="submit" class="block w-full rounded-[28px] bg-ink px-5 py-[17px] text-[14px] text-paper">
+          {{- 'localization.submit' | t -}}
+        </button>
       </div>
     {%- endform -%}
   </dialog>
