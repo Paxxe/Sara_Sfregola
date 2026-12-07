@@ -14,7 +14,12 @@
   endif
 -%}
 
-<hero-scroll class="hero-scroll relative block" style="--hero-steps: {{ steps }};">
+<hero-scroll
+  class="hero-scroll relative block"
+  style="--hero-steps: {{ steps }};"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-interval="{{ section.settings.autoplay_speed }}"
+>
   <section
     aria-label="{{ section.settings.aria_label | escape }}"
     class="sticky top-0 grid h-[100svh] grid-cols-1 grid-rows-2 overflow-hidden bg-oat md:grid-cols-2 md:grid-rows-1"
@@ -151,6 +156,23 @@
       "id": "aria_label",
       "label": "Etichetta accessibilità",
       "default": "Racconto visivo dell’atelier"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Scorrimento automatico",
+      "info": "Con la pagina in cima le slide avanzano da sole; scorrendo la pagina riprende il controllo lo scroll.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Cambio slide ogni",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
     },
     {
       "type": "image_picker",

@@ -22,7 +22,7 @@
     {%- if menu.links.size > 0 -%}
       {%- comment -%} ===================== Desktop ===================== {%- endcomment -%}
       <nav aria-label="{{ 'header.main_nav' | t }}" class="hidden h-full md:block">
-        <ul class="flex h-full items-center gap-[21px] text-[10px] uppercase tracking-[1px] lg:gap-[38px]">
+        <ul class="flex h-full items-center gap-[16px] text-[12px] uppercase tracking-[1px] lg:gap-[28px]">
           {%- for link in menu.links -%}
             {%- liquid
               assign mega = nil
@@ -66,7 +66,7 @@
         {%- if section.settings.secondary_label != blank -%}
           <a
             href="{{ section.settings.secondary_url | default: routes.root_url }}"
-            class="hidden text-[10px] uppercase tracking-[1px] lg:block"
+            class="hidden text-[12px] uppercase tracking-[1px] lg:block"
           >
             {{- section.settings.secondary_label }} ↗
           </a>

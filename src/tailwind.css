@@ -256,6 +256,11 @@
     will-change: transform;
   }
 
+  /* Scorrimento automatico: passaggio morbido tra le slide */
+  .hero-rail.is-auto {
+    transition: transform 1.1s cubic-bezier(0.77, 0, 0.18, 1);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-rail {
       will-change: auto;

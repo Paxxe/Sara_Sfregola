@@ -152,14 +152,20 @@
       this.count = this.left ? this.left.children.length : 0;
       this.steps = Math.max(1, this.count - 1);
       this.slide = 0;
-      this.motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.motionOff = this.reducedMotion;
       this.scheduled = false;
+      // Scorrimento automatico: con la pagina in cima le slide avanzano da sole
+      this.autoplay = this.dataset.autoplay === 'true' && this.count > 1;
+      this.interval = Math.max(2, Number(this.dataset.interval) || 5) * 1000;
+      this.autoSlide = 0;
 
       this.querySelector('[data-next]')?.addEventListener('click', () => this.change(1));
       this.querySelector('[data-prev]')?.addEventListener('click', () => this.change(-1));
       this.motionToggle?.addEventListener('click', () => {
         this.motionOff = !this.motionOff;
         this.syncToggle();
+        this.restartAuto();
         this.update();
       });
       this.querySelectorAll('[data-scroll-next]').forEach((link) =>
@@ -188,9 +194,11 @@
 
       this.syncToggle();
       this.update();
+      this.restartAuto();
     }
 
     disconnectedCallback() {
+      clearInterval(this.autoTimer);
       window.removeEventListener('scroll', this.onScroll);
       window.removeEventListener('resize', this.onResize);
       document.removeEventListener('shopify:block:select', this.onBlockSelect);
@@ -204,10 +212,25 @@
       this.scheduled = false;
       if (!this.count) return;
       const p = clamp(-this.getBoundingClientRect().top / this.range(), 0, 1);
-      const v = this.motionOff ? Math.round(p * this.steps) / this.steps : p;
-      const shift = -100 * (this.count - 1);
 
-      this.slide = Math.round(p * this.steps);
+      // In cima alla sezione comanda l'autoplay; appena si scorre torna a comandare lo scroll
+      if (p > 0 && this.autoSlide !== 0) {
+        this.autoSlide = 0;
+        this.animateRails();
+        this.restartAuto();
+      }
+      if (p === 0 && this.autoSlide > 0) {
+        this.render(this.autoSlide / this.steps, this.autoSlide / this.steps);
+        return;
+      }
+
+      const v = this.motionOff ? Math.round(p * this.steps) / this.steps : p;
+      this.render(v, p);
+    }
+
+    render(v, p) {
+      const shift = -100 * (this.count - 1);
+      this.slide = Math.round(v * this.steps);
       this.left.style.transform = `translate3d(${shift * v}%,0,0)`;
       this.right.style.transform = `translate3d(${shift * (1 - v)}%,0,0)`;
       if (this.counter) this.counter.textContent = `${pad(this.slide + 1)} / ${pad(this.count)}`;
@@ -224,7 +247,41 @@
     }
 
     change(delta) {
+      // In cima, con l'autoplay attivo, le frecce cambiano slide senza far scorrere la pagina
+      if (this.autoplay && this.getBoundingClientRect().top >= 0) {
+        this.autoSlide = (this.slide + delta + this.count) % this.count;
+        this.animateRails();
+        this.restartAuto();
+        this.update();
+        return;
+      }
       this.goTo(this.slide + delta);
+    }
+
+    restartAuto() {
+      clearInterval(this.autoTimer);
+      if (!this.autoplay || this.motionOff) return;
+      this.autoTimer = setInterval(() => this.tick(), this.interval);
+    }
+
+    tick() {
+      if (document.hidden || window.Shopify?.designMode) return;
+      const rect = this.getBoundingClientRect();
+      // solo con la sezione visibile e la pagina ferma in cima alla sezione
+      if (rect.top < 0 || rect.top > window.innerHeight * 0.5) return;
+      this.autoSlide = (this.autoSlide + 1) % this.count;
+      this.animateRails();
+      this.update();
+    }
+
+    // Transizione morbida tra due slide (autoplay e passaggio autoplay → scroll)
+    animateRails() {
+      if (this.reducedMotion) return;
+      [this.left, this.right].forEach((rail) => rail?.classList.add('is-auto'));
+      clearTimeout(this.railTimer);
+      this.railTimer = setTimeout(() => {
+        [this.left, this.right].forEach((rail) => rail?.classList.remove('is-auto'));
+      }, 1200);
     }
 
     syncToggle() {
