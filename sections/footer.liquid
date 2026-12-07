@@ -31,21 +31,21 @@
       -%}
     </div>
     {%- if section.settings.tagline != blank -%}
-      <span class="mt-[35px] block text-[7px] uppercase leading-[1.8] tracking-[2.5px] md:text-[8px]">
+      <span class="mt-[35px] block text-[10px] uppercase leading-[1.8] tracking-[2.5px] md:text-[11px]">
         {{- section.settings.tagline -}}
       </span>
     {%- endif -%}
   </div>
 
   {%- if section.settings.menu.links.size > 0 -%}
-    <nav aria-label="{{ section.settings.menu.title | escape }}" class="flex flex-wrap gap-[25px] py-[45px] text-[10px] md:gap-[35px]">
+    <nav aria-label="{{ section.settings.menu.title | escape }}" class="flex flex-wrap gap-[25px] py-[45px] text-[13px] md:gap-[35px]">
       {%- for link in section.settings.menu.links -%}
         <a href="{{ link.url }}">{{ link.title }}</a>
       {%- endfor -%}
     </nav>
   {%- endif -%}
 
-  <div class="flex flex-wrap justify-between gap-5 border-t border-white/20 pt-5 text-[8px] uppercase leading-[1.8] tracking-[1px]">
+  <div class="flex flex-wrap justify-between gap-5 border-t border-white/20 pt-5 text-[10px] uppercase leading-[1.8] tracking-[1px] md:text-[11px]">
     <span>© {{ shop.name }}</span>
     {%- if section.settings.note != blank -%}
       <span class="max-w-[160px] md:max-w-none">{{ section.settings.note }}</span>

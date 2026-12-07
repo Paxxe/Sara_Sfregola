@@ -116,11 +116,11 @@
 
   /* Pulsanti a pillola */
   .line-link {
-    @apply inline-block rounded-full border border-pill px-[29px] py-[15px] text-center text-[10px] leading-[1.4] tracking-[0.4px];
+    @apply inline-block rounded-full border border-pill px-[30px] py-[15px] text-center text-[13px] leading-[1.4] tracking-[0.4px];
   }
 
   .btn-solid {
-    @apply inline-block rounded-full border border-ink bg-ink px-[30px] py-[19px] text-center text-[11px] leading-[1.4] tracking-[0.4px] text-paper;
+    @apply inline-block rounded-full border border-ink bg-ink px-[32px] py-[18px] text-center text-[13px] leading-[1.4] tracking-[0.4px] text-paper;
   }
 
   /* Accordion (tecniche, FAQ) */
