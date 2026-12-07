@@ -23,7 +23,7 @@
           "type": "slide",
           "settings": {
             "image_left": "shopify://shop_images/3.jpg",
-            "image_right": "shopify://shop_images/4_copia.jpg"
+            "image_right": "shopify://shop_images/4.jpg"
           }
         },
         "slide-3": {
@@ -197,16 +197,65 @@
     },
     "faq": {
       "type": "contact-faq",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "question_eUYtqk": {
+          "type": "question",
+          "settings": {
+            "question": "Ordini e creazioni",
+            "answer": "",
+            "link_label": "Customer care",
+            "link_url": ""
+          }
+        },
+        "ordini": {
+          "type": "question",
+          "settings": {
+            "question": "Ordini e creazioni",
+            "answer": "",
+            "link_label": "Customer care",
+            "link_url": ""
+          }
+        },
+        "taglie": {
+          "type": "question",
+          "settings": {
+            "question": "Taglie e vestibilità",
+            "answer": "",
+            "link_label": "Customer care",
+            "link_url": ""
+          }
+        },
+        "tempi": {
+          "type": "question",
+          "settings": {
+            "question": "Tempi di realizzazione",
+            "answer": "",
+            "link_label": "Customer care",
+            "link_url": ""
+          }
+        },
+        "spedizioni": {
+          "type": "question",
+          "settings": {
+            "question": "Spedizioni e resi",
+            "answer": "",
+            "link_label": "Customer care",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "question_eUYtqk",
+        "ordini",
+        "taglie",
+        "tempi",
+        "spedizioni"
+      ],
       "settings": {
         "anchor": "faq",
         "image": "shopify://shop_images/home-disegno-sartoriale.webp",
         "eyebrow": "CUSTOMER CARE",
-        "heading": "FAQ",
-        "text": "<p>Ordini, taglie e vestibilità, tempi di realizzazione, spedizioni e resi: abbiamo raccolto le risposte alle domande più frequenti per accompagnarti in ogni fase, dalla scelta della creazione alla consegna.</p>",
-        "button_label": "Leggi le FAQ",
-        "button_url": "/pages/contact#faq"
+        "heading": "FAQ"
       }
     }
   },
