@@ -14,7 +14,9 @@
       "settings": {
         "video": "shopify://files/videos/qeqwe.mov",
         "overlay": 40,
+        "eyebrow": "",
         "heading": "Le arti tessili",
+        "title_sans": false,
         "text": "<p>Custodiamo gesti antichi per dare forma a creazioni contemporanee. Tra intrecci, nodi e ricami, ogni filo porta con sé il sapere delle mani e il tempo dedicato a trasformarlo.</p>",
         "page_heading": true
       }
@@ -42,6 +44,7 @@
             "title": "Tombolo",
             "anchor": "tombolo",
             "text": "<p>Nato tra le mani esperte delle merlettaie del Rinascimento, il tombolo è una delle massime espressioni dell'artigianato tessile d'eccellenza. Lavorato fissando il disegno su un cuscino rigido e intrecciando con precisione millimetrica decine di fuselli in legno, questo pizzo richiede ore di dedizione, calcolo e pazienza infinita. Ogni creazione a tombolo porta con sé un'aria eterea e aristocratica, trasformando un filo sottile in una vera e propria scultura da indossare o collezionare.</p>",
+            "video": "shopify://files/videos/Senza nome.mov",
             "image": "shopify://shop_images/5_0dfb2378-bfb7-4d29-b4bd-7637aad306dc.jpg",
             "link_label": "",
             "link_url": "",
