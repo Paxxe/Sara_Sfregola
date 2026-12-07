@@ -442,9 +442,21 @@
 
     // Scelta "Su misura": evidenzia il riquadro consulenza
     updateBespoke(values) {
+      // Più valori separati da virgola (es. "Personalizzata, Personalizzato, Custom"),
+      // confronto senza maiuscole né accenti: funziona per tutte le traduzioni
+      const norm = (s) =>
+        (s || '')
+          .normalize('NFD')
+          .replace(/[̀-ͯ]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
       const source = this.measures || this.service;
-      const bespoke = (source?.dataset.bespoke || '').trim().toLowerCase();
-      const active = !!bespoke && values.some((v) => (v || '').trim().toLowerCase() === bespoke);
+      const bespoke = (source?.dataset.bespoke || this.service?.dataset.bespoke || '')
+        .split(',')
+        .map(norm)
+        .filter(Boolean);
+      const active = bespoke.length > 0 && values.some((v) => bespoke.includes(norm(v)));
       this.isBespoke = active;
       this.service?.classList.toggle('is-bespoke', active);
       // campi disattivati = non obbligatori e non inviati con le altre varianti

@@ -257,7 +257,7 @@
               assign title_rest = product.title | remove_first: title_first | strip
             -%}
             <h1
-              class="font-manrope text-[43px] font-normal leading-[1.05] tracking-[-1.8px] md:text-[clamp(38px,4.3vw,66px)]"
+              class="font-manrope text-[30px] font-normal leading-[1.1] tracking-[-0.8px] md:text-[clamp(30px,2.6vw,42px)]"
               {{ block.shopify_attributes }}
             >
               {%- if block.settings.italic_split and title_rest != blank -%}
@@ -1256,8 +1256,8 @@
           "type": "text",
           "id": "bespoke_value",
           "label": "Valore variante su misura",
-          "default": "Personalizzata",
-          "info": "Deve corrispondere al valore della variante (es. Taglia: Personalizzata). Maiuscole e minuscole non contano."
+          "default": "Personalizzata, Personalizzato, Su misura, Custom, Customized, Customised, Made to measure, Bespoke, Personnalisé, Personnalisée, Sur mesure, Personalizado, Personalizada, A medida, Personalisiert, Maßgeschneidert, Nach Maß",
+          "info": "Uno o più valori separati da virgola, in tutte le lingue del negozio (es. Personalizzata, Personalizzato, Custom). Maiuscole, minuscole e accenti non contano."
         },
         {
           "type": "text",
@@ -1348,8 +1348,8 @@
           "type": "text",
           "id": "bespoke_value",
           "label": "Valore \"su misura\"",
-          "default": "Personalizzata",
-          "info": "Quando il cliente sceglie questo valore, il riquadro si evidenzia."
+          "default": "Personalizzata, Personalizzato, Su misura, Custom, Customized, Customised, Made to measure, Bespoke, Personnalisé, Personnalisée, Sur mesure, Personalizado, Personalizada, A medida, Personalisiert, Maßgeschneidert, Nach Maß",
+          "info": "Uno o più valori separati da virgola, in tutte le lingue del negozio. Quando il cliente sceglie uno di questi valori, il riquadro si evidenzia."
         },
         {
           "type": "text",
