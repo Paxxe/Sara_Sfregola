@@ -41,14 +41,14 @@
       ],
       "settings": {
         "aria_label": "Racconto visivo dell’atelier",
-        "logo_label": "Sara Sfregola, scopri il nostro mondo",
+        "logo_label": "",
         "show_eyebrow": false,
-        "eyebrow": "SARA SFREGOLA",
-        "heading": "Creazioni",
-        "link_label": "Esplora le creazioni",
+        "eyebrow": "",
+        "heading": "",
+        "link_label": "",
         "link_url": "",
-        "scroll_label": "SCORRI PER ESPLORARE",
-        "location": "BARLETTA, ITALIA"
+        "scroll_label": "",
+        "location": ""
       }
     },
     "intro": {
@@ -116,9 +116,13 @@
         "eyebrow": "SU MISURA",
         "heading": "Un abito che",
         "heading_italic": "ti somiglia",
+        "subheading": "",
         "text": "<p>Partiamo dall’occasione, da come vorresti sentirti e dai dettagli che ti attirano. Puoi portare un’immagine, un’idea o semplicemente la voglia di capire cosa ti starebbe bene.</p><p>Nel primo incontro, Sara ti ascolta e ti guida nella scelta di forme, tessuti e lavorazioni. Insieme, dai primi spunti alle prove, darete forma a un capo pensato per te.</p>",
         "link_label": "Richiedi una consulenza",
-        "link_url": "shopify://pages/su-misura"
+        "link_url": "shopify://pages/su-misura",
+        "button_style": "solid",
+        "background": "sand",
+        "page_heading": false
       }
     },
     "savoir-faire": {
@@ -180,13 +184,15 @@
     "tempo": {
       "type": "editorial-time",
       "settings": {
+        "eyebrow": "",
         "heading": "Il valore",
         "heading_italic": "del tempo",
         "text": "<p>Ci sono ore che restano tra i fili. Nei nodi di un merletto, in un ricamo, nelle prove che danno all’abito la sua forma. Ore di mani, di attenzione, di scelte. È questo tempo a rendere ogni creazione irripetibile.</p>",
         "link_label": "Esplora le creazioni",
         "link_url": "shopify://collections/all",
         "button_label": "Richiedi una consulenza privata",
-        "button_url": "shopify://pages/contact"
+        "button_url": "shopify://pages/contact",
+        "spacious": false
       }
     },
     "faq": {

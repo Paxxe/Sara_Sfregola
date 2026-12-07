@@ -14,9 +14,12 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "tagline": "ARTI TESSILI · ALTA SARTORIALITÀ · BARLETTA",
-        "menu": "footer",
-        "note": "BOZZA GRAFICA · CONTENUTI DA DEFINIRE"
+        "tagline": "",
+        "menu": "main-menu",
+        "secondary_menu": "",
+        "note": "",
+        "show_country": true,
+        "show_language": true
       }
     }
   },
