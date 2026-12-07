@@ -701,6 +701,54 @@
     }
   }
 
+  /* ---------- Video con audio ----------
+     Parte quando entra nello schermo, va in pausa quando esce.
+     Il pulsante attiva l'audio (un solo video alla volta).            */
+  class VideoPlayer extends HTMLElement {
+    connectedCallback() {
+      this.video = this.querySelector('video');
+      this.button = this.querySelector('[data-sound-toggle]');
+      if (!this.video) return;
+
+      // Alcuni browser avviano solo se la proprietà muted è impostata via JS
+      this.video.muted = true;
+      this.video.playsInline = true;
+
+      this.observer = new IntersectionObserver(
+        ([entry]) => (entry.isIntersecting ? this.play() : this.video.pause()),
+        { threshold: 0.25 }
+      );
+      this.observer.observe(this);
+
+      this.button?.addEventListener('click', () => {
+        const unmute = this.video.muted;
+        if (unmute) {
+          document.querySelectorAll('video-player').forEach((p) => p !== this && p.setMuted?.(true));
+        }
+        this.setMuted(!unmute);
+        this.play();
+      });
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+
+    play() {
+      this.video.play()?.catch(() => {});
+    }
+
+    setMuted(muted) {
+      this.video.muted = muted;
+      if (!this.button) return;
+      this.button.setAttribute('aria-pressed', String(!muted));
+      this.button.setAttribute('aria-label', muted ? this.button.dataset.labelUnmute : this.button.dataset.labelMute);
+      this.button.querySelector('[data-icon-muted]')?.toggleAttribute('hidden', !muted);
+      this.button.querySelector('[data-icon-sound]')?.toggleAttribute('hidden', muted);
+    }
+  }
+
+  customElements.get('video-player') || customElements.define('video-player', VideoPlayer);
   customElements.get('cart-drawer') || customElements.define('cart-drawer', CartDrawer);
   customElements.get('product-info') || customElements.define('product-info', ProductInfo);
   customElements.get('product-gallery') || customElements.define('product-gallery', ProductGallery);
@@ -813,6 +861,7 @@
     const wrapper = document.querySelector('.header-wrapper');
     if (!wrapper) return;
     const header = wrapper.querySelector('site-header');
+    const hero = document.querySelector('hero-scroll');
     let lastY = window.scrollY;
     let ticking = false;
 
@@ -821,9 +870,13 @@
       const y = Math.max(0, window.scrollY);
       const height = wrapper.offsetHeight;
       const menuOpen = header?.hasAttribute('data-mega') || header?.hasAttribute('data-mobile');
+      // Hero a scorrimento: finché le immagini scorrono l'header resta fisso e visibile
+      const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight : 0;
+      const overHero = hero && y > height && y < heroEnd;
+      wrapper.classList.toggle('is-pinned', Boolean(overHero));
 
-      if (y <= height) {
-        // In cima: stato originale (in home trasparente sopra l'hero)
+      if (y <= height || overHero) {
+        // In cima / sopra l'hero: stato originale (in home trasparente sopra l'hero)
         wrapper.classList.remove('is-scrolled', 'is-hidden', 'is-animated');
       } else if (!wrapper.classList.contains('is-scrolled')) {
         // Primo passaggio oltre l'header: entra già nascosto, senza animazione

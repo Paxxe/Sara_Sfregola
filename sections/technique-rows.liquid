@@ -19,17 +19,10 @@
 
       <div class="tech-row__media">
         {%- if block.settings.video != blank -%}
-          {{-
-            block.settings.video
-            | video_tag:
-              autoplay: true,
-              loop: true,
-              muted: true,
-              playsinline: true,
-              preload: 'metadata',
-              image_size: '1600x',
-              class: 'absolute inset-0 h-full w-full object-cover'
-          -}}
+          {%- render 'video-player',
+            video: block.settings.video,
+            class: 'absolute inset-0 h-full w-full object-cover'
+          -%}
         {%- else -%}
           {%- render 'media',
             image: block.settings.image,

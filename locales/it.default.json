@@ -13,6 +13,10 @@
     "back_to_top": "Torna su",
     "back_home": "Torna alla home"
   },
+  "video": {
+    "unmute": "Attiva audio",
+    "mute": "Disattiva audio"
+  },
   "localization": {
     "title": "Paese e lingua",
     "country": "Paese / valuta",

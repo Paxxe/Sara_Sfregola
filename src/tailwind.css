@@ -91,8 +91,9 @@
     @apply border-b border-[#ddd7cb] bg-paper;
   }
 
-  .template-index .header-wrapper.is-scrolled {
-    @apply fixed;
+  .template-index .header-wrapper.is-scrolled,
+  .template-index .header-wrapper.is-pinned {
+    @apply fixed inset-x-0 top-0;
   }
 
   .header-wrapper.is-scrolled.is-hidden {

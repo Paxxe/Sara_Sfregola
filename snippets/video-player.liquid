@@ -1,0 +1,39 @@
+{%- comment -%}
+  Video in loop che parte da solo quando entra nello schermo (muto, come richiesto dai browser)
+  e si mette in pausa quando esce. Il pulsante in basso a destra attiva / disattiva l'audio:
+  attivandolo su un video, gli altri tornano muti.
+
+  Parametri:
+  - video: oggetto video (obbligatorio)
+  - class: classi del tag <video>
+  - image_size: dimensione del poster (default '1600x')
+{%- endcomment -%}
+{%- assign poster_size = image_size | default: '1600x' -%}
+<video-player class="absolute inset-0 block">
+  {{-
+    video
+    | video_tag:
+      autoplay: true,
+      loop: true,
+      muted: true,
+      playsinline: true,
+      preload: 'metadata',
+      image_size: poster_size,
+      class: class
+  -}}
+  <button
+    type="button"
+    class="absolute bottom-4 right-4 z-[2] flex h-10 w-10 items-center justify-center rounded-full bg-paper/85 text-ink backdrop-blur-sm transition-colors hover:bg-paper"
+    aria-pressed="false"
+    aria-label="{{ 'video.unmute' | t }}"
+    data-label-unmute="{{ 'video.unmute' | t }}"
+    data-label-mute="{{ 'video.mute' | t }}"
+    data-sound-toggle
+  >
+    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/>
+      <g data-icon-muted><path d="m16 9 5 6M21 9l-5 6"/></g>
+      <g data-icon-sound hidden><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g>
+    </svg>
+  </button>
+</video-player>
