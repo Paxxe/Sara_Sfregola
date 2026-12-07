@@ -13,37 +13,76 @@
   if section.settings.show_language and localization.available_languages.size > 1
     assign show_language = true
   endif
+  assign privacy_url = section.settings.privacy_url | default: shop.privacy_policy.url
+
   assign show_localization = false
   if show_country or show_language
     assign show_localization = true
   endif
 -%}
 <footer class="bg-forest px-[5%] pb-6 pt-[75px] text-cloud">
-  <div>
-    <div class="w-[135px] md:w-[165px]">
-      {%- render 'logo',
-        image: settings.logo_footer,
-        svg_url: footer_svg,
-        class: 'block w-full h-auto',
-        svg_class: footer_svg_class,
-        text_class: 'items-start text-left text-[27px] tracking-[3px]',
-        sizes: '165px'
-      -%}
+  <div class="grid grid-cols-2 gap-x-6 gap-y-[45px] pb-[55px] md:grid-cols-[minmax(0,1fr)_auto_auto_auto] md:gap-x-[60px] lg:gap-x-[100px]">
+    <div class="col-span-2 md:col-span-1">
+      <div class="w-[135px] md:w-[165px]">
+        {%- render 'logo',
+          image: settings.logo_footer,
+          svg_url: footer_svg,
+          class: 'block w-full h-auto',
+          svg_class: footer_svg_class,
+          text_class: 'items-start text-left text-[27px] tracking-[3px]',
+          sizes: '165px'
+        -%}
+      </div>
+      {%- if section.settings.tagline != blank -%}
+        <span class="mt-[35px] block text-[10px] uppercase leading-[1.8] tracking-[2.5px] md:text-[11px]">
+          {{- section.settings.tagline -}}
+        </span>
+      {%- endif -%}
     </div>
-    {%- if section.settings.tagline != blank -%}
-      <span class="mt-[35px] block text-[10px] uppercase leading-[1.8] tracking-[2.5px] md:text-[11px]">
-        {{- section.settings.tagline -}}
-      </span>
+
+    {%- if section.settings.menu.links.size > 0 -%}
+      <nav aria-label="{{ section.settings.menu.title | escape }}">
+        <p class="mb-[18px] text-[10px] uppercase tracking-[1.5px] text-cloud/60 md:text-[11px]">{{ section.settings.menu.title }}</p>
+        <ul class="flex flex-col gap-[12px] text-[13px]">
+          {%- for link in section.settings.menu.links -%}
+            <li><a href="{{ link.url }}" class="underline-offset-4 hover:underline">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if privacy_url != blank or section.settings.cookie_url != blank -%}
+      <nav aria-label="{{ 'footer.legal' | t }}">
+        <p class="mb-[18px] text-[10px] uppercase tracking-[1.5px] text-cloud/60 md:text-[11px]">{{ 'footer.legal' | t }}</p>
+        <ul class="flex flex-col gap-[12px] text-[13px]">
+          {%- if privacy_url != blank -%}
+            <li><a href="{{ privacy_url }}" class="underline-offset-4 hover:underline">{{ 'footer.privacy' | t }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.cookie_url != blank -%}
+            <li><a href="{{ section.settings.cookie_url }}" class="underline-offset-4 hover:underline">{{ 'footer.cookie' | t }}</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if section.settings.instagram_url != blank -%}
+      <div>
+        <p class="mb-[18px] text-[10px] uppercase tracking-[1.5px] text-cloud/60 md:text-[11px]">{{ 'footer.follow' | t }}</p>
+        <ul class="flex flex-col gap-[12px] text-[13px]">
+          <li>
+            <a href="{{ section.settings.instagram_url }}" class="inline-flex items-center gap-[10px] underline-offset-4 hover:underline" target="_blank" rel="noopener">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </div>
     {%- endif -%}
   </div>
-
-  {%- if section.settings.menu.links.size > 0 -%}
-    <nav aria-label="{{ section.settings.menu.title | escape }}" class="flex flex-wrap gap-[25px] py-[45px] text-[13px] md:gap-[35px]">
-      {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}">{{ link.title }}</a>
-      {%- endfor -%}
-    </nav>
-  {%- endif -%}
 
   <div class="flex flex-wrap justify-between gap-5 border-t border-white/20 pt-5 text-[10px] uppercase leading-[1.8] tracking-[1px] md:text-[11px]">
     <span>© {{ shop.name }}</span>
@@ -158,6 +197,32 @@
       "id": "note",
       "label": "Nota",
       "default": "BOZZA GRAFICA · CONTENUTI DA DEFINIRE"
+    },
+    {
+      "type": "header",
+      "content": "Social"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram",
+      "default": "https://www.instagram.com/sara__sfregola"
+    },
+    {
+      "type": "header",
+      "content": "Note legali"
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "Pagina Privacy policy",
+      "info": "Se vuoto usa l'informativa sulla privacy di Shopify (Impostazioni → Informative)."
+    },
+    {
+      "type": "url",
+      "id": "cookie_url",
+      "label": "Pagina Cookie policy",
+      "info": "Il link appare solo se impostato."
     },
     {
       "type": "header",

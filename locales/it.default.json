@@ -13,6 +13,12 @@
     "back_to_top": "Torna su",
     "back_home": "Torna alla home"
   },
+  "footer": {
+    "legal": "Note legali",
+    "privacy": "Privacy policy",
+    "cookie": "Cookie policy",
+    "follow": "Seguici"
+  },
   "video": {
     "unmute": "Attiva audio",
     "mute": "Disattiva audio"
