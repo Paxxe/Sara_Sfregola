@@ -197,55 +197,16 @@
     },
     "faq": {
       "type": "contact-faq",
-      "blocks": {
-        "ordini": {
-          "type": "question",
-          "settings": {
-            "question": "Ordini e creazioni",
-            "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
-          }
-        },
-        "taglie": {
-          "type": "question",
-          "settings": {
-            "question": "Taglie e vestibilità",
-            "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
-          }
-        },
-        "tempi": {
-          "type": "question",
-          "settings": {
-            "question": "Tempi di realizzazione",
-            "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
-          }
-        },
-        "spedizioni": {
-          "type": "question",
-          "settings": {
-            "question": "Spedizioni e resi",
-            "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
-          }
-        }
-      },
-      "block_order": [
-        "ordini",
-        "taglie",
-        "tempi",
-        "spedizioni"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "anchor": "faq",
         "image": "shopify://shop_images/home-disegno-sartoriale.webp",
         "eyebrow": "CUSTOMER CARE",
-        "heading": "FAQ"
+        "heading": "FAQ",
+        "text": "<p>Ordini, taglie e vestibilità, tempi di realizzazione, spedizioni e resi: abbiamo raccolto le risposte alle domande più frequenti per accompagnarti in ogni fase, dalla scelta della creazione alla consegna.</p>",
+        "button_label": "Leggi le FAQ",
+        "button_url": "/pages/contact#faq"
       }
     }
   },
