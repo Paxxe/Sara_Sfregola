@@ -113,7 +113,7 @@
           "type": "consult_link",
           "settings": {
             "label": "Una domanda su questo capo? Parliamone",
-            "url": ""
+            "url": "shopify://pages/contact"
           }
         },
         "look_6KtzV8": {
