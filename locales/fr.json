@@ -139,5 +139,21 @@
     "comments": {
       "one": "{{ count }} COMMENTAIRE"
     }
+  },
+  "footer": {
+    "legal": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "cookie": "Politique de cookies",
+    "follow": "Suivez-nous"
+  },
+  "localization": {
+    "title": "Pays et langue",
+    "country": "Pays / devise",
+    "language": "Langue",
+    "submit": "Mettre à jour"
+  },
+  "video": {
+    "unmute": "Activer le son",
+    "mute": "Désactiver le son"
   }
 }

@@ -11,6 +11,17 @@
   "sections": {
     "main": {
       "type": "main-article",
+      "settings": {
+        "show_category": true,
+        "place": "",
+        "show_date": false,
+        "subtitle": "",
+        "show_author": false,
+        "hero_mode": "image"
+      }
+    },
+    "chiusura": {
+      "type": "article-footer",
       "settings": {}
     },
     "consulenza": {
@@ -23,6 +34,7 @@
   },
   "order": [
     "main",
+    "chiusura",
     "consulenza"
   ]
 }

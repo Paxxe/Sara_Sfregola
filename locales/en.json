@@ -911,7 +911,7 @@
     "title": "Country and language",
     "country": "Country / currency",
     "language": "Language",
-    "search": "Search country"
+    "submit": "Update"
   },
   "accessibility": {
     "skip_to_content": "Skip to content"
@@ -921,5 +921,15 @@
     "open_menu": "Open menu",
     "close_menu": "Close menu",
     "discover_all": "Discover everything"
+  },
+  "footer": {
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "cookie": "Cookie policy",
+    "follow": "Follow us"
+  },
+  "video": {
+    "unmute": "Turn sound on",
+    "mute": "Turn sound off"
   }
 }

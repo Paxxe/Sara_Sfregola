@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_category": true,
+        "place": "Rho e Napoli",
+        "show_date": false,
+        "subtitle": "",
+        "show_author": false,
+        "hero_mode": "image"
+      }
+    },
+    "galleria": {
+      "type": "article-gallery",
+      "blocks": {
+        "foto-1": {
+          "type": "image",
+          "settings": {
+            "caption": "Creazione di Sara Sfregola durante una presentazione fieristica"
+          }
+        },
+        "foto-2": {
+          "type": "image",
+          "settings": {
+            "caption": "Sara Sfregola e una creazione al salone MED Italy di Napoli"
+          }
+        },
+        "foto-3": {
+          "type": "image",
+          "settings": {
+            "caption": "Incontri durante gli appuntamenti fieristici dell’atelier"
+          }
+        }
+      },
+      "block_order": [
+        "foto-1",
+        "foto-2",
+        "foto-3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "columns": "3",
+        "ratio": "natural",
+        "show_captions": true
+      }
+    },
+    "chiusura": {
+      "type": "article-footer",
+      "settings": {}
+    },
+    "consulenza": {
+      "type": "contact-consultation",
+      "settings": {
+        "number": "",
+        "button_mode": "dialog"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "galleria",
+    "chiusura",
+    "consulenza"
+  ]
+}

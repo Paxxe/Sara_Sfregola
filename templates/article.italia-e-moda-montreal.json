@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_category": true,
+        "place": "Montréal · Agosto 2026",
+        "show_date": false,
+        "subtitle": "",
+        "show_author": false,
+        "hero_mode": "poster"
+      }
+    },
+    "approfondimenti": {
+      "type": "article-links",
+      "blocks": {
+        "link-1": {
+          "type": "link",
+          "settings": {
+            "label": "Leggi su FashionUnited",
+            "url": "https://fashionunited.it/news/moda/cna-federmoda-e-maeci-portano-il-made-in-italy-a-montreal/2026080631310"
+          }
+        },
+        "link-2": {
+          "type": "link",
+          "settings": {
+            "label": "Leggi su CNA Nazionale",
+            "url": "https://www.cna.it/tutto-pronto-per-la-seconda-edizione-delle-giornate-della-moda-italiana-nel-mondo/"
+          }
+        },
+        "link-3": {
+          "type": "link",
+          "settings": {
+            "label": "Leggi su CNA Bari-BAT",
+            "url": "https://bari.cna.it/la-moda-pugliese-conquista-montreal-due-imprese-associate-a-cna-bari-bat-protagoniste-di-italia-e-moda/"
+          }
+        }
+      },
+      "block_order": [
+        "link-1",
+        "link-2",
+        "link-3"
+      ],
+      "settings": {
+        "heading": "Approfondimenti"
+      }
+    },
+    "chiusura": {
+      "type": "article-footer",
+      "settings": {}
+    },
+    "consulenza": {
+      "type": "contact-consultation",
+      "settings": {
+        "number": "",
+        "button_mode": "dialog"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "approfondimenti",
+    "chiusura",
+    "consulenza"
+  ]
+}

@@ -1,0 +1,125 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_category": true,
+        "place": "Monastero di Colonna, Trani",
+        "show_date": false,
+        "subtitle": "",
+        "show_author": false,
+        "hero_mode": "video"
+      }
+    },
+    "galleria": {
+      "type": "article-gallery",
+      "blocks": {
+        "foto-1": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-2": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-3": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-4": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-5": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-6": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-7": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-8": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-9": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "foto-10": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "foto-1",
+        "foto-2",
+        "foto-3",
+        "foto-4",
+        "foto-5",
+        "foto-6",
+        "foto-7",
+        "foto-8",
+        "foto-9",
+        "foto-10"
+      ],
+      "settings": {
+        "eyebrow": "APULIAN · TRANI",
+        "heading": "La <em>passerella.</em>",
+        "columns": "3",
+        "ratio": "portrait",
+        "show_captions": false
+      }
+    },
+    "chiusura": {
+      "type": "article-footer",
+      "settings": {}
+    },
+    "consulenza": {
+      "type": "contact-consultation",
+      "settings": {
+        "number": "",
+        "button_mode": "dialog"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "galleria",
+    "chiusura",
+    "consulenza"
+  ]
+}

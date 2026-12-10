@@ -1,0 +1,89 @@
+{%- comment -%}
+  Chiusura articolo: tag, navigazione tra articoli e commenti (se attivi sul blog).
+  Sezione separata così gallerie e approfondimenti si possono inserire prima.
+{%- endcomment -%}
+<div class="pt-[10px]">
+  <footer class="mx-auto max-w-[680px] px-[7%] pb-[60px] md:px-0">
+    {%- if article.tags.size > 0 -%}
+      <div class="flex flex-wrap gap-[10px] border-t border-line pt-6">
+        {%- for tag in article.tags -%}
+          <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="rounded-full border border-pill px-4 py-2 text-[10px]">{{ tag }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    <div class="mt-[35px] flex items-center justify-between text-[11px]">
+      {%- if blog.previous_article -%}
+        <a href="{{ blog.previous_article.url }}">← {{ 'blog.previous' | t }}</a>
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+      <a href="{{ blog.url }}" class="line-link">{{ 'blog.back' | t }}</a>
+      {%- if blog.next_article -%}
+        <a href="{{ blog.next_article.url }}">{{ 'blog.next' | t }} →</a>
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+    </div>
+  </footer>
+</div>
+{%- if blog.comments_enabled? -%}
+  <section class="mx-auto max-w-[680px] px-[7%] pb-20 md:px-0 md:pb-[130px]" id="Comments">
+    {%- if article.comments_count > 0 -%}
+      <p class="eyebrow mb-[22px]">{{ 'blog.comments' | t: count: article.comments_count }}</p>
+      {%- paginate article.comments by 10 -%}
+        <ul class="mb-[55px]">
+          {%- for comment in article.comments -%}
+            <li class="border-t border-line py-6">
+              <div class="rte leading-[1.9] text-ink-soft">{{ comment.content }}</div>
+              <p class="mt-3 text-[10px] uppercase tracking-[1px] text-muted">{{ comment.author }} · {{ comment.created_at | time_tag: format: 'date' }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+
+    {%- form 'new_comment', article -%}
+      <p class="eyebrow mb-[22px]">{{ 'blog.leave_comment' | t }}</p>
+      {%- liquid
+        if blog.moderated?
+          assign comment_success = 'blog.comment_moderated' | t
+        else
+          assign comment_success = 'blog.comment_posted' | t
+        endif
+      -%}
+      {%- render 'form-messages', form: form, success: comment_success -%}
+      <div class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+        <label>
+          <span class="field-label">{{ 'contact.name' | t }}</span>
+          <input class="field" type="text" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
+        </label>
+        <label>
+          <span class="field-label">{{ 'contact.email' | t }}</span>
+          <input class="field" type="email" name="comment[email]" value="{{ form.email }}" autocomplete="email" required>
+        </label>
+      </div>
+      <label>
+        <span class="field-label">{{ 'blog.comment' | t }}</span>
+        <textarea class="field min-h-[120px]" name="comment[body]" required>{{ form.body }}</textarea>
+      </label>
+      <button type="submit" class="btn-solid mt-6">{{ 'blog.post' | t }} ↗</button>
+    {%- endform -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Chiusura articolo",
+  "tag": "div",
+  "settings": [],
+  "enabled_on": {
+    "templates": ["article"]
+  },
+  "presets": [
+    {
+      "name": "Chiusura articolo"
+    }
+  ]
+}
+{% endschema %}

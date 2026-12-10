@@ -1,0 +1,40 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_category": true,
+        "place": "Fondazione Luciana Matalon, Milano",
+        "show_date": false,
+        "subtitle": "Echoes of Renaissance in the Hues of Africa",
+        "show_author": false,
+        "hero_mode": "image"
+      }
+    },
+    "chiusura": {
+      "type": "article-footer",
+      "settings": {}
+    },
+    "consulenza": {
+      "type": "contact-consultation",
+      "settings": {
+        "number": "",
+        "button_mode": "dialog"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "chiusura",
+    "consulenza"
+  ]
+}
