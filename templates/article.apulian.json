@@ -17,7 +17,8 @@
         "show_date": false,
         "subtitle": "",
         "show_author": false,
-        "hero_mode": "video"
+        "hero_mode": "video",
+        "video": "shopify://files/videos/press-apulian-video.mp4"
       }
     },
     "galleria": {
@@ -111,8 +112,18 @@
     "consulenza": {
       "type": "contact-consultation",
       "settings": {
+        "anchor": "consulenza",
         "number": "",
-        "button_mode": "dialog"
+        "eyebrow": "PRIVATE APPOINTMENT",
+        "heading": "Consulenza privata",
+        "text": "",
+        "button_label": "Prepara la tua richiesta",
+        "button_mode": "dialog",
+        "button_url": "",
+        "form_heading": "Prepara la tua richiesta",
+        "request_types": "Abito da sposa, Abito da cerimonia, Couture su misura, Accessori, Altro",
+        "submit_label": "Invia la richiesta",
+        "success_message": "Grazie, la tua richiesta è stata inviata. Ti ricontatteremo al più presto."
       }
     }
   },
