@@ -26,18 +26,21 @@
         "foto-1": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-milano-fashion-jewels-med-italy-10.webp",
             "caption": "Creazione di Sara Sfregola durante una presentazione fieristica"
           }
         },
         "foto-2": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-milano-fashion-jewels-med-italy-11_eea59e98-d58d-4869-9b4f-8d513da675f4.webp",
             "caption": "Sara Sfregola e una creazione al salone MED Italy di Napoli"
           }
         },
         "foto-3": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-milano-fashion-jewels-med-italy-12.webp",
             "caption": "Incontri durante gli appuntamenti fieristici dell’atelier"
           }
         }
@@ -50,7 +53,7 @@
       "settings": {
         "eyebrow": "",
         "heading": "",
-        "columns": "3",
+        "columns": "2",
         "ratio": "natural",
         "show_captions": true
       }
@@ -62,8 +65,18 @@
     "consulenza": {
       "type": "contact-consultation",
       "settings": {
+        "anchor": "consulenza",
         "number": "",
-        "button_mode": "dialog"
+        "eyebrow": "PRIVATE APPOINTMENT",
+        "heading": "Consulenza privata",
+        "text": "",
+        "button_label": "Prepara la tua richiesta",
+        "button_mode": "dialog",
+        "button_url": "",
+        "form_heading": "Prepara la tua richiesta",
+        "request_types": "Abito da sposa, Abito da cerimonia, Couture su misura, Accessori, Altro",
+        "submit_label": "Invia la richiesta",
+        "success_message": "Grazie, la tua richiesta è stata inviata. Ti ricontatteremo al più presto."
       }
     }
   },

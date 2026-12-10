@@ -26,18 +26,21 @@
         "foto-1": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-tedxbarletta-supernova-2.webp",
             "caption": "Creazione di Sara Sfregola sul palco di TEDxBarletta"
           }
         },
         "foto-2": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-tedxbarletta-supernova-3_b2141bab-ecef-4d74-9893-cb481f87938d.webp",
             "caption": "Il palco del Teatro Curci durante TEDxBarletta Supernova"
           }
         },
         "foto-3": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-tedxbarletta-supernova-4.webp",
             "caption": "Sara Sfregola sul palco del Teatro Curci, accanto a una sua creazione"
           }
         }
@@ -62,8 +65,18 @@
     "consulenza": {
       "type": "contact-consultation",
       "settings": {
+        "anchor": "consulenza",
         "number": "",
-        "button_mode": "dialog"
+        "eyebrow": "PRIVATE APPOINTMENT",
+        "heading": "Consulenza privata",
+        "text": "",
+        "button_label": "Prepara la tua richiesta",
+        "button_mode": "dialog",
+        "button_url": "",
+        "form_heading": "Prepara la tua richiesta",
+        "request_types": "Abito da sposa, Abito da cerimonia, Couture su misura, Accessori, Altro",
+        "submit_label": "Invia la richiesta",
+        "success_message": "Grazie, la tua richiesta è stata inviata. Ti ricontatteremo al più presto."
       }
     }
   },
