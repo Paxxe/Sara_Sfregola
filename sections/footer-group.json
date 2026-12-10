@@ -15,12 +15,11 @@
       "type": "footer",
       "settings": {
         "tagline": "",
-        "menu": "main-menu",
+        "menu": "footer",
         "secondary_menu": "",
         "note": "",
         "show_country": true,
-        "show_language": true,
-        "instagram_url": "https://www.instagram.com/sara__sfregola"
+        "show_language": true
       }
     }
   },
