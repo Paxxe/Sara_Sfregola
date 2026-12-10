@@ -27,48 +27,56 @@
         "foto-1": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1348.webp",
             "caption": ""
           }
         },
         "foto-2": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1365.webp",
             "caption": ""
           }
         },
         "foto-3": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1399.webp",
             "caption": ""
           }
         },
         "foto-4": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1471.webp",
             "caption": ""
           }
         },
         "foto-5": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1516.webp",
             "caption": ""
           }
         },
         "foto-6": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1550.webp",
             "caption": ""
           }
         },
         "foto-7": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1573.webp",
             "caption": ""
           }
         },
         "foto-8": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1649.webp",
             "caption": ""
           }
         },
@@ -81,6 +89,7 @@
         "foto-10": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1718.webp",
             "caption": ""
           }
         }
