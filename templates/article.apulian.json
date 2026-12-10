@@ -83,6 +83,7 @@
         "foto-9": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-apulian-1606_5ab0896b-bc60-4473-91d9-08994026db22.webp",
             "caption": ""
           }
         },
