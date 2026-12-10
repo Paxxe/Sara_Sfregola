@@ -73,7 +73,7 @@
           "settings": {
             "image": "shopify://shop_images/IMG_8693v2.jpg",
             "title": "Abiti",
-            "link_url": "",
+            "link_url": "shopify://collections/abiti-lunghi-e-midi",
             "title_style": "sans",
             "meta_position": "below"
           }
@@ -83,7 +83,7 @@
           "settings": {
             "image": "shopify://shop_images/IMG_8374_copia_c552ba35-bc6d-4ca7-9bcb-a38d66a50f72.jpg",
             "title": "Accessori",
-            "link_url": "",
+            "link_url": "shopify://collections/accessori",
             "title_style": "sans",
             "meta_position": "above"
           }
@@ -93,7 +93,7 @@
           "settings": {
             "image": "shopify://shop_images/IMG_8407_copia_bc75a951-4bef-4865-9849-5d1c8dfb477b.jpg",
             "title": "Sposa",
-            "link_url": "",
+            "link_url": "shopify://collections/sposa",
             "title_style": "serif",
             "meta_position": "below"
           }
