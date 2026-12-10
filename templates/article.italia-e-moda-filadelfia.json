@@ -26,18 +26,21 @@
         "foto-1": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-filadelfia-pannello.webp",
             "caption": "Pannello Italia è Moda alla Drexel University"
           }
         },
         "foto-2": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-filadelfia-capi.webp",
             "caption": "Capi esposti nella sala"
           }
         },
         "foto-3": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/press-filadelfia-cna.webp",
             "caption": "Allestimento CNA Federmoda"
           }
         }
@@ -50,7 +53,7 @@
       "settings": {
         "eyebrow": "",
         "heading": "",
-        "columns": "3",
+        "columns": "2",
         "ratio": "natural",
         "show_captions": true
       }
@@ -62,8 +65,18 @@
     "consulenza": {
       "type": "contact-consultation",
       "settings": {
+        "anchor": "consulenza",
         "number": "",
-        "button_mode": "dialog"
+        "eyebrow": "PRIVATE APPOINTMENT",
+        "heading": "Consulenza privata",
+        "text": "",
+        "button_label": "Prepara la tua richiesta",
+        "button_mode": "dialog",
+        "button_url": "",
+        "form_heading": "Prepara la tua richiesta",
+        "request_types": "Abito da sposa, Abito da cerimonia, Couture su misura, Accessori, Altro",
+        "submit_label": "Invia la richiesta",
+        "success_message": "Grazie, la tua richiesta è stata inviata. Ti ricontatteremo al più presto."
       }
     }
   },
