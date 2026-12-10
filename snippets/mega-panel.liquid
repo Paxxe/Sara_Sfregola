@@ -37,7 +37,7 @@
 
       {%- if link.links.size > 0 -%}
         {%- if has_grandchildren -%}
-          <div class="grid gap-x-6 gap-y-[35px] {% if promo_count > 0 %}grid-cols-3{% else %}grid-cols-4{% endif %}">
+          <div class="grid gap-x-10 gap-y-[45px] {% if promo_count > 0 %}grid-cols-2{% else %}grid-cols-3{% endif %}">
             {%- for child in link.links -%}
               <div>
                 <a
@@ -50,11 +50,12 @@
                   {{- child.title -}}
                 </a>
                 {%- if child.links.size > 0 -%}
-                  <ul class="space-y-[10px] text-[13px]">
+                  <ul class="space-y-[6px]">
                     {%- for grandchild in child.links -%}
                       <li>
                         <a
                           href="{{ grandchild.url }}"
+                          class="text-[28px] leading-[1.3] tracking-[-0.8px] lg:text-[34px]"
                           {% if grandchild.current %}
                             aria-current="page"
                           {% endif %}
