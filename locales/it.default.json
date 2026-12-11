@@ -233,5 +233,29 @@
     "reset_title": "Nuova password",
     "reset_text": "Imposta una nuova password per il tuo account.",
     "reset": "Salva la password"
+  },
+  "size_guide": {
+    "open": "Guida alle taglie",
+    "title": "Guida alle taglie",
+    "col_size_html": "Taglia<br>IT",
+    "col_bust_html": "Seno<br>(cm)",
+    "col_waist_html": "Vita<br>(cm)",
+    "col_hips_html": "Bacino<br>(cm)",
+    "col_height_html": "Statura rif.<br>(cm)",
+    "how_title": "Come prendere le misure",
+    "how_intro": "Per un rilevamento preciso usa un metro da sarta morbido, appoggiato al corpo senza stringere.",
+    "bust_label": "Seno:",
+    "bust_text": "misura la circonferenza nel punto più pieno, tenendo il metro parallelo al pavimento e indossando il tuo reggiseno abituale.",
+    "waist_label": "Vita:",
+    "waist_text": "misura la circonferenza nel punto più stretto del busto naturale.",
+    "hips_label": "Bacino:",
+    "hips_text": "misura la circonferenza nel punto più ampio dei fianchi, circa 20 cm sotto la vita.",
+    "tip_label": "Il consiglio dell’atelier:",
+    "tip_text": "se le tue misure sono a cavallo tra due taglie, scegli quella corrispondente alla misura più ampia, oppure contattaci prima dell’acquisto per un consiglio personalizzato.",
+    "fit_title": "Vestibilità artigianale e su misura",
+    "fit_text": "Ogni capo è realizzato con cura sartoriale e con le tecniche della tradizione tessile: uncinetto, filet, macramè, tombolo e tessuti strutturati. Lievi variazioni nella trama o nella caduta del tessuto sono il segno autentico di una lavorazione fatta a mano.",
+    "catalog_html": "<strong class=\"font-semibold text-ink\">Taglie a catalogo:</strong> le taglie disponibili online vanno dalla <strong class=\"font-semibold text-ink\">IT 40</strong> alla <strong class=\"font-semibold text-ink\">IT 46</strong>.",
+    "bespoke_html": "<strong class=\"font-semibold text-ink\">Su misura:</strong> se desideri una taglia diversa, misure personalizzate o una creazione pensata per te in atelier, <strong class=\"font-semibold text-ink\">contattaci prima di effettuare l’ordine</strong>. Saremo felici di guidarti nella scelta e di realizzare il tuo capo su misura.",
+    "contact": "Richiedi un consiglio all’atelier"
   }
 }

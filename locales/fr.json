@@ -155,5 +155,29 @@
   "video": {
     "unmute": "Activer le son",
     "mute": "Désactiver le son"
+  },
+  "size_guide": {
+    "open": "Guide des tailles",
+    "title": "Guide des tailles",
+    "col_size_html": "Taille<br>IT",
+    "col_bust_html": "Poitrine<br>(cm)",
+    "col_waist_html": "Taille<br>(cm)",
+    "col_hips_html": "Hanches<br>(cm)",
+    "col_height_html": "Stature réf.<br>(cm)",
+    "how_title": "Comment prendre vos mesures",
+    "how_intro": "Pour une mesure précise, utilisez un mètre ruban souple posé sur le corps, sans serrer.",
+    "bust_label": "Poitrine :",
+    "bust_text": "mesurez le tour à l’endroit le plus fort, en gardant le mètre parallèle au sol et en portant votre soutien-gorge habituel.",
+    "waist_label": "Taille :",
+    "waist_text": "mesurez le tour à l’endroit le plus fin du buste.",
+    "hips_label": "Hanches :",
+    "hips_text": "mesurez le tour à l’endroit le plus large des hanches, environ 20 cm sous la taille.",
+    "tip_label": "Le conseil de l’atelier :",
+    "tip_text": "si vos mesures se situent entre deux tailles, choisissez celle qui correspond à la mesure la plus grande, ou contactez-nous avant l’achat pour un conseil personnalisé.",
+    "fit_title": "Coupe artisanale et sur mesure",
+    "fit_text": "Chaque pièce est réalisée avec un soin couture et les techniques textiles traditionnelles : crochet, filet, macramé, dentelle aux fuseaux et tissus structurés. De légères variations dans la trame ou le tombé sont la signature authentique d’un travail fait main.",
+    "catalog_html": "<strong class=\"font-semibold text-ink\">Tailles du catalogue :</strong> les tailles disponibles en ligne vont du <strong class=\"font-semibold text-ink\">IT 40</strong> au <strong class=\"font-semibold text-ink\">IT 46</strong>.",
+    "bespoke_html": "<strong class=\"font-semibold text-ink\">Sur mesure :</strong> pour une autre taille, des mesures personnalisées ou une création pensée pour vous à l’atelier, <strong class=\"font-semibold text-ink\">contactez-nous avant de passer commande</strong>. Nous serons heureux de vous guider et de réaliser votre pièce sur mesure.",
+    "contact": "Demander conseil à l’atelier"
   }
 }

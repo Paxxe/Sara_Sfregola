@@ -341,6 +341,12 @@
               {%- liquid
                 assign color_names = block.settings.color_names | downcase | split: ','
                 assign guide_id = dialog_prefix | append: '-guide-' | append: block.id
+                assign guide_label = block.settings.size_guide_label
+                if guide_label == blank
+                  assign guide_label = 'size_guide.open' | t
+                endif
+                assign size_names = block.settings.size_option_names | downcase | split: ','
+                assign guide_used = false
               -%}
               <div {{ block.shopify_attributes }}>
                 {%- for option in product.options_with_values -%}
@@ -418,14 +424,25 @@
                     {%- else -%}
                       <div class="mb-[14px] flex items-center justify-between gap-[15px] text-[14px]">
                         <span id="{{ section.id }}-option-label-{{ option_index }}">{{ option.name }}</span>
-                        {%- if block.settings.size_guide_page != blank -%}
+                        {%- liquid
+                          assign is_size_option = false
+                          assign option_name_down = option.name | downcase | strip
+                          for size_name in size_names
+                            assign size_name = size_name | strip
+                            if size_name != blank and option_name_down == size_name
+                              assign is_size_option = true
+                            endif
+                          endfor
+                        -%}
+                        {%- if block.settings.show_size_guide and is_size_option -%}
+                          {%- assign guide_used = true -%}
                           <button
                             type="button"
                             class="text-[12px] underline underline-offset-2"
                             data-dialog-open="{{ guide_id }}"
                             aria-haspopup="dialog"
                           >
-                            {{- block.settings.size_guide_label -}}
+                            {{- guide_label -}}
                           </button>
                         {%- endif -%}
                       </div>
@@ -457,17 +474,8 @@
                 {%- endfor -%}
               </div>
 
-              {%- if block.settings.size_guide_page != blank -%}
-                <dialog
-                  id="{{ guide_id }}"
-                  class="m-auto max-h-[90svh] w-[min(620px,92vw)] overflow-y-auto border-0 bg-paper px-[30px] py-[45px] font-manrope text-ink"
-                  aria-labelledby="{{ guide_id }}-title"
-                >
-                  <button type="button" class="absolute right-[18px] top-3 text-[30px]" aria-label="{{ 'general.close' | t }}" data-dialog-close>×</button>
-                  <p class="eyebrow mb-4">{{ block.settings.size_guide_label | upcase }}</p>
-                  <h2 id="{{ guide_id }}-title" class="mb-6 text-[35px] tracking-normal">{{ block.settings.size_guide_page.title }}</h2>
-                  <div class="rte text-[15px] leading-[1.9]">{{ block.settings.size_guide_page.content }}</div>
-                </dialog>
+              {%- if guide_used -%}
+                {%- render 'size-guide', id: guide_id, page: block.settings.size_guide_page -%}
               {%- endif -%}
             {%- endunless -%}
 
@@ -1163,15 +1171,34 @@
           "info": "Nome:#esadecimale separati da virgola. Usato se l'opzione non ha campioni Shopify."
         },
         {
-          "type": "page",
-          "id": "size_guide_page",
-          "label": "Pagina guida alle misure"
+          "type": "header",
+          "content": "Guida alle taglie"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_size_guide",
+          "label": "Mostra guida alle taglie",
+          "info": "Pulsante accanto all'opzione taglia: apre un pannello laterale con tabella e consigli.",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "size_option_names",
+          "label": "Nome opzione taglia",
+          "default": "Taglia, Size, Taille, Größe, Talla",
+          "info": "Il pulsante appare accanto alle opzioni con uno di questi nomi (separati da virgola, in tutte le lingue)."
         },
         {
           "type": "text",
           "id": "size_guide_label",
-          "label": "Testo guida alle misure",
-          "default": "Guida alle misure"
+          "label": "Testo pulsante",
+          "info": "Se vuoto: \"Guida alle taglie\", tradotto nelle lingue del negozio."
+        },
+        {
+          "type": "page",
+          "id": "size_guide_page",
+          "label": "Pagina guida personalizzata",
+          "info": "Facoltativa: se impostata, il pannello mostra il contenuto di questa pagina al posto della guida predefinita."
         }
       ]
     },

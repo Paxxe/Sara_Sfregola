@@ -931,5 +931,29 @@
   "video": {
     "unmute": "Turn sound on",
     "mute": "Turn sound off"
+  },
+  "size_guide": {
+    "open": "Size guide",
+    "title": "Size guide",
+    "col_size_html": "Size<br>IT",
+    "col_bust_html": "Bust<br>(cm)",
+    "col_waist_html": "Waist<br>(cm)",
+    "col_hips_html": "Hips<br>(cm)",
+    "col_height_html": "Ref. height<br>(cm)",
+    "how_title": "How to measure",
+    "how_intro": "For accurate measurements, use a soft tailor’s tape resting on the body without pulling tight.",
+    "bust_label": "Bust:",
+    "bust_text": "measure around the fullest point, keeping the tape parallel to the floor and wearing your usual bra.",
+    "waist_label": "Waist:",
+    "waist_text": "measure around the narrowest point of your natural waistline.",
+    "hips_label": "Hips:",
+    "hips_text": "measure around the widest point of the hips, about 20 cm below the waist.",
+    "tip_label": "Atelier tip:",
+    "tip_text": "if your measurements fall between two sizes, choose the one matching your larger measurement, or contact us before ordering for personal advice.",
+    "fit_title": "Artisan fit and made to measure",
+    "fit_text": "Every piece is crafted with tailoring care and traditional textile techniques: crochet, filet, macramé, bobbin lace and structured fabrics. Slight variations in the weave or drape are the authentic sign of handmade work.",
+    "catalog_html": "<strong class=\"font-semibold text-ink\">Standard sizes:</strong> sizes available online range from <strong class=\"font-semibold text-ink\">IT 40</strong> to <strong class=\"font-semibold text-ink\">IT 46</strong>.",
+    "bespoke_html": "<strong class=\"font-semibold text-ink\">Made to measure:</strong> if you need a different size, custom measurements or a piece created just for you in the atelier, <strong class=\"font-semibold text-ink\">please contact us before placing your order</strong>. We will gladly guide you and create your made-to-measure piece.",
+    "contact": "Ask the atelier for advice"
   }
 }

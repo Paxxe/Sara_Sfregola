@@ -1,0 +1,91 @@
+{%- comment -%}
+  Guida alle taglie: drawer laterale da destra.
+  Testi nei file di lingua (size_guide.*), quindi tradotti con il sito.
+  Se è impostata una pagina, ne mostra il contenuto al posto della guida predefinita.
+
+  Parametri:
+  - id: id del dialog (aperto da data-dialog-open)
+  - page: pagina facoltativa con una guida personalizzata
+  - contact_url: link per la consulenza (default /pages/contact)
+{%- endcomment -%}
+{%- liquid
+  assign contact = contact_url | default: '/pages/contact'
+  assign th = 'border-b border-line px-3 py-3 text-left align-bottom text-[11px] font-normal uppercase leading-[1.35] tracking-[0.6px] text-muted'
+  assign td = 'border-b border-line px-3 py-[13px]'
+-%}
+<dialog
+  id="{{ id }}"
+  class="drawer m-0 ml-auto h-[100svh] max-h-none w-[min(580px,100vw)] max-w-none border-0 bg-paper p-0 font-manrope text-ink"
+  aria-labelledby="{{ id }}-title"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between border-b border-line px-6 py-[22px]">
+      <h2 id="{{ id }}-title" class="eyebrow">{{ 'size_guide.title' | t }}</h2>
+      <button type="button" class="text-[30px] leading-none" aria-label="{{ 'general.close' | t }}" data-dialog-close>×</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 pb-10 pt-8 text-[14px] leading-[1.8] text-ink-soft">
+      {%- if page != blank -%}
+        <div class="rte">{{ page.content }}</div>
+      {%- else -%}
+        {%- comment -%} Tabella taglie {%- endcomment -%}
+        <div class="-mx-6 overflow-x-auto px-6">
+          <table class="w-full min-w-[500px] border-collapse text-[13px] text-ink">
+            <thead>
+              <tr>
+                <th scope="col" class="{{ th }} pl-0">{{ 'size_guide.col_size_html' | t }}</th>
+                <th scope="col" class="{{ th }}">EU / FR</th>
+                <th scope="col" class="{{ th }}">UK</th>
+                <th scope="col" class="{{ th }}">US</th>
+                <th scope="col" class="{{ th }}">{{ 'size_guide.col_bust_html' | t }}</th>
+                <th scope="col" class="{{ th }}">{{ 'size_guide.col_waist_html' | t }}</th>
+                <th scope="col" class="{{ th }}">{{ 'size_guide.col_hips_html' | t }}</th>
+                <th scope="col" class="{{ th }} pr-0">{{ 'size_guide.col_height_html' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- assign rows = '40|36|8|4|83,4|66|90|158;42|38|10|6|87,6|68|94|160;44|40|12|8|91,8|70|98|162;46|42|14|10|95,8|74|102|164' | split: ';' -%}
+              {%- for row in rows -%}
+                {%- assign c = row | split: '|' -%}
+                <tr>
+                  <th scope="row" class="{{ td }} pl-0 text-left font-semibold">{{ c[0] }}</th>
+                  <td class="{{ td }} text-ink-soft">{{ c[1] }}</td>
+                  <td class="{{ td }} text-ink-soft">{{ c[2] }}</td>
+                  <td class="{{ td }} text-ink-soft">{{ c[3] }}</td>
+                  <td class="{{ td }} font-semibold">{{ c[4] }}</td>
+                  <td class="{{ td }} font-semibold">{{ c[5] }}</td>
+                  <td class="{{ td }} font-semibold">{{ c[6] }}</td>
+                  <td class="{{ td }} pr-0 text-ink-soft">{{ c[7] }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+
+        {%- comment -%} Come prendere le misure {%- endcomment -%}
+        <h3 class="mb-3 mt-10 text-[18px] text-ink">{{ 'size_guide.how_title' | t }}</h3>
+        <p>{{ 'size_guide.how_intro' | t }}</p>
+        <ul class="mt-4 space-y-3">
+          <li class="border-l border-line pl-4"><strong class="font-semibold text-ink">{{ 'size_guide.bust_label' | t }}</strong> {{ 'size_guide.bust_text' | t }}</li>
+          <li class="border-l border-line pl-4"><strong class="font-semibold text-ink">{{ 'size_guide.waist_label' | t }}</strong> {{ 'size_guide.waist_text' | t }}</li>
+          <li class="border-l border-line pl-4"><strong class="font-semibold text-ink">{{ 'size_guide.hips_label' | t }}</strong> {{ 'size_guide.hips_text' | t }}</li>
+        </ul>
+
+        <p class="mt-6 bg-[#e9e4d9] px-5 py-4 text-[13px] leading-[1.75]">
+          <em class="font-serif text-[16px] text-ink">{{ 'size_guide.tip_label' | t }}</em>
+          {{ 'size_guide.tip_text' | t }}
+        </p>
+
+        {%- comment -%} Vestibilità e su misura {%- endcomment -%}
+        <h3 class="mb-3 mt-10 text-[18px] text-ink">{{ 'size_guide.fit_title' | t }}</h3>
+        <p>{{ 'size_guide.fit_text' | t }}</p>
+        <ul class="mt-4 space-y-3">
+          <li class="border-l border-line pl-4">{{ 'size_guide.catalog_html' | t }}</li>
+          <li class="border-l border-line pl-4">{{ 'size_guide.bespoke_html' | t }}</li>
+        </ul>
+
+        <a href="{{ contact }}" class="line-link mt-8 text-ink">{{ 'size_guide.contact' | t }} ↗</a>
+      {%- endif -%}
+    </div>
+  </div>
+</dialog>
