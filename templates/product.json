@@ -43,7 +43,7 @@
         "hours": {
           "type": "hours",
           "settings": {
-            "heading": "IL TEMPO DELLE MANI",
+            "heading": "Ore di lavoro",
             "hours_key": "{{ product.metafields.custom.ore_di_lavoro.value }}",
             "note_key": "",
             "note": "",
@@ -66,8 +66,10 @@
             "options": "all",
             "color_names": "colore,color,colour",
             "color_map": "Rame:#ac6946, Cioccolato:#4a3027",
-            "size_guide_page": "",
-            "size_guide_label": ""
+            "show_size_guide": true,
+            "size_option_names": "Taglia, Size, Taille, Größe, Talla",
+            "size_guide_label": "",
+            "size_guide_page": ""
           }
         },
         "buy": {
