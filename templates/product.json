@@ -48,7 +48,10 @@
             "note_key": "",
             "note": "",
             "text_key": "",
-            "text": ""
+            "text": "",
+            "link_label": "",
+            "link_url": "",
+            "link_style": "outline"
           }
         },
         "price": {
@@ -142,7 +145,8 @@
             "popup_page": "",
             "popup_label": "",
             "link_label": "",
-            "link_url": ""
+            "link_url": "",
+            "link_style": "link"
           }
         },
         "materiali": {
@@ -157,7 +161,8 @@
             "popup_page": "",
             "popup_label": "",
             "link_label": "Scopri la tecnica",
-            "link_url": "shopify://pages/savoir-faire"
+            "link_url": "shopify://pages/savoir-faire",
+            "link_style": "outline"
           }
         },
         "vestibilita": {
@@ -172,7 +177,8 @@
             "popup_page": "",
             "popup_label": "Come prendere le misure",
             "link_label": "",
-            "link_url": ""
+            "link_url": "",
+            "link_style": "link"
           }
         },
         "consegna": {
@@ -187,7 +193,8 @@
             "popup_page": "",
             "popup_label": "",
             "link_label": "",
-            "link_url": ""
+            "link_url": "",
+            "link_style": "link"
           }
         },
         "cura": {
@@ -202,7 +209,8 @@
             "popup_page": "",
             "popup_label": "",
             "link_label": "",
-            "link_url": ""
+            "link_url": "",
+            "link_style": "link"
           }
         },
         "spedizioni": {
@@ -217,7 +225,8 @@
             "popup_page": "",
             "popup_label": "",
             "link_label": "Customer Care",
-            "link_url": ""
+            "link_url": "",
+            "link_style": "link"
           }
         }
       },
