@@ -299,7 +299,7 @@
             {%- endcapture -%}
             <div class="my-[22px] bg-[#e9e4d9] px-[15px] py-5 md:mb-[30px] md:mt-[25px] md:px-6 md:py-[25px]" {{ block.shopify_attributes }}>
               <div class="flex items-center gap-6">
-                <span class="font-serif text-[52px] leading-none">{{ hours_value | strip }}</span>
+                <span class="font-serif text-[32px] leading-none">{{ hours_value | strip }}</span>
                 <span class="text-[11px] uppercase tracking-[1px]">
                   {{- block.settings.heading -}}
                   <small class="mt-[6px] block text-[12px] normal-case tracking-normal text-[#746e61]">
@@ -309,6 +309,23 @@
               </div>
               {%- if hours_text != blank -%}
                 <div class="mt-5 font-serif text-[21px] italic leading-[1.4] [&_p]:m-0 [&_p+p]:mt-3">{{ hours_text }}</div>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}
+                {%- liquid
+                  case block.settings.link_style
+                    when 'outline'
+                      assign hours_link_class = 'line-link'
+                    when 'solid'
+                      assign hours_link_class = 'btn-solid'
+                    else
+                      assign hours_link_class = 'pdp-link'
+                  endcase
+                -%}
+                <div class="mt-5">
+                  <a class="{{ hours_link_class }}" href="{{ block.settings.link_url }}">
+                    {{- block.settings.link_label -}}
+                  </a>
+                </div>
               {%- endif -%}
             </div>
 
@@ -812,9 +829,21 @@
                   </button>
                 {%- endif -%}
                 {%- if block.settings.link_label != blank -%}
-                  <a class="pdp-link" href="{{ block.settings.link_url | default: routes.root_url }}">
+                  {%- liquid
+                    case block.settings.link_style
+                      when 'outline'
+                        assign link_class = 'line-link mt-5'
+                      when 'solid'
+                        assign link_class = 'btn-solid mt-5'
+                      else
+                        assign link_class = 'pdp-link'
+                    endcase
+                  -%}
+                  {%- if link_class != 'pdp-link' -%}<div>{%- endif -%}
+                  <a class="{{ link_class }}" href="{{ block.settings.link_url | default: routes.root_url }}">
                     {{- block.settings.link_label -}}
                   </a>
+                  {%- if link_class != 'pdp-link' -%}</div>{%- endif -%}
                 {%- endif -%}
               </div>
             </details>
@@ -1082,6 +1111,32 @@
           "id": "text",
           "label": "Testo (corsivo) se vuoto",
           "default": "Il disegno prende forma sul tombolo, nell’intreccio paziente dei fuselli. È questo tempo a rendere ogni creazione irripetibile."
+        },
+        {
+          "type": "header",
+          "content": "CTA"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Testo pulsante"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link",
+          "info": "La CTA appare solo se testo e link sono compilati."
+        },
+        {
+          "type": "select",
+          "id": "link_style",
+          "label": "Stile CTA",
+          "options": [
+            { "value": "link", "label": "Link sottolineato" },
+            { "value": "outline", "label": "Pulsante con bordo" },
+            { "value": "solid", "label": "Pulsante pieno" }
+          ],
+          "default": "outline"
         }
       ]
     },
@@ -1606,6 +1661,17 @@
           "type": "url",
           "id": "link_url",
           "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "link_style",
+          "label": "Stile CTA",
+          "options": [
+            { "value": "link", "label": "Link sottolineato" },
+            { "value": "outline", "label": "Pulsante con bordo" },
+            { "value": "solid", "label": "Pulsante pieno" }
+          ],
+          "default": "link"
         }
       ]
     }

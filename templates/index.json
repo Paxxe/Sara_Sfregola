@@ -121,7 +121,7 @@
         "subheading": "",
         "text": "<p>Partiamo dall’occasione, da come vorresti sentirti e dai dettagli che ti attirano. Puoi portare un’immagine, un’idea o semplicemente la voglia di capire cosa ti starebbe bene.</p><p>Nel primo incontro, Sara ti ascolta e ti guida nella scelta di forme, tessuti e lavorazioni. Insieme, dai primi spunti alle prove, darete forma a un capo pensato per te.</p>",
         "link_label": "Richiedi una consulenza",
-        "link_url": "shopify://pages/su-misura",
+        "link_url": "/pages/su-misura#richiesta",
         "button_style": "solid",
         "background": "sand",
         "page_heading": false
