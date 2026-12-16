@@ -7,7 +7,6 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-
 {
   "sections": {
     "contatti": {
@@ -125,7 +124,7 @@
           "type": "question",
           "settings": {
             "question": "In quali Paesi spedite?",
-            "answer": "<p>Paesi serviti e modalità di spedizione: da definire con Sara.</p>"
+            "answer": "<p>Spediamo con corriere espresso assicurato in Italia e all'Estero. Le tempistiche e le eventuali specifiche di consegna per destinazioni internazionali vengono concordate e confermate al momento dell'ordine o del contatto con l'atelier.</p>"
           }
         },
         "domanda-3-2": {
@@ -176,19 +175,22 @@
         "whatsapp_label": "",
         "whatsapp": "",
         "whatsapp_note": "",
+        "stacked": true,
         "label_name": "Nome",
         "label_email": "Email",
         "label_project": "Argomento",
         "project_placeholder": "",
         "projects": "Informazioni su una creazione, Ordini e assistenza, Su misura, Press e collaborazioni",
         "show_meeting": false,
+        "label_meeting": "Come vorresti incontrarci?",
+        "meetings": "In atelier, In videochiamata",
         "show_date": false,
+        "label_date": "Hai già una data in mente?",
         "label_message": "Messaggio",
         "message_placeholder": "",
         "submit_label": "Richiedi informazioni",
-        "success_message": "Grazie, abbiamo ricevuto il tuo messaggio. Ti risponderemo al più presto.",
-        "stacked": true,
-        "note": ""
+        "note": "",
+        "success_message": "Grazie, abbiamo ricevuto il tuo messaggio. Ti risponderemo al più presto."
       }
     }
   },
