@@ -15,7 +15,7 @@
         "breadcrumb_label": "Creazioni",
         "show_description": true,
         "fallback_description": "",
-        "tabs_menu": "",
+        "tabs_menu": "menu-sposa",
         "tabs_filter_label": "Tipo di prodotto",
         "all_label": "Tutte le creazioni",
         "products_per_page": 24,
