@@ -156,8 +156,8 @@
             "description_fallback": false,
             "popup_page": "",
             "popup_label": "",
-            "link_label": "",
-            "link_url": ""
+            "link_label": "Scopri la tecnica",
+            "link_url": "shopify://pages/savoir-faire"
           }
         },
         "vestibilita": {
