@@ -205,8 +205,8 @@
           "settings": {
             "question": "Ordini e creazioni",
             "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
+            "link_label": "Scopri di più",
+            "link_url": "shopify://pages/contact"
           }
         },
         "ordini": {
@@ -214,8 +214,8 @@
           "settings": {
             "question": "Ordini e creazioni",
             "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
+            "link_label": "Scopri di più",
+            "link_url": "shopify://pages/contact"
           }
         },
         "taglie": {
@@ -223,8 +223,8 @@
           "settings": {
             "question": "Taglie e vestibilità",
             "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
+            "link_label": "Scopri di più",
+            "link_url": "shopify://pages/contact"
           }
         },
         "tempi": {
@@ -232,8 +232,8 @@
           "settings": {
             "question": "Tempi di realizzazione",
             "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
+            "link_label": "Scopri di più",
+            "link_url": "shopify://pages/contact"
           }
         },
         "spedizioni": {
@@ -241,8 +241,8 @@
           "settings": {
             "question": "Spedizioni e resi",
             "answer": "",
-            "link_label": "Customer care",
-            "link_url": ""
+            "link_label": "Scopri di più",
+            "link_url": "shopify://pages/contact"
           }
         }
       },
