@@ -154,7 +154,7 @@
             "title": "Macramè",
             "text": "",
             "link_label": "Scopri la tecnica",
-            "link_url": ""
+            "link_url": "shopify://pages/savoir-faire"
           }
         },
         "corsetteria": {
@@ -163,7 +163,7 @@
             "title": "Altre tecniche",
             "text": "",
             "link_label": "Scopri le altre tecniche",
-            "link_url": ""
+            "link_url": "shopify://pages/savoir-faire"
           }
         }
       },
