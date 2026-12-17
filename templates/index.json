@@ -136,7 +136,7 @@
             "title": "Tombolo",
             "text": "",
             "link_label": "Scopri la tecnica",
-            "link_url": ""
+            "link_url": "/pages/savoir-faire#tombolo"
           }
         },
         "chiacchierino": {
@@ -145,7 +145,7 @@
             "title": "Chiacchierino",
             "text": "",
             "link_label": "Scopri la tecnica",
-            "link_url": "shopify://pages/savoir-faire"
+            "link_url": "/pages/savoir-faire#chiacchierino"
           }
         },
         "macrame": {
@@ -154,7 +154,7 @@
             "title": "Macramè",
             "text": "",
             "link_label": "Scopri la tecnica",
-            "link_url": "shopify://pages/savoir-faire"
+            "link_url": "/pages/savoir-faire#macrame"
           }
         },
         "corsetteria": {
@@ -163,7 +163,7 @@
             "title": "Altre tecniche",
             "text": "",
             "link_label": "Scopri le altre tecniche",
-            "link_url": "shopify://pages/savoir-faire"
+            "link_url": "/pages/savoir-faire#altre-tecniche"
           }
         }
       },
