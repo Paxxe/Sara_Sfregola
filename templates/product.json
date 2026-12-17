@@ -225,7 +225,7 @@
             "popup_page": "",
             "popup_label": "",
             "link_label": "Customer Care",
-            "link_url": "",
+            "link_url": "shopify://pages/contact",
             "link_style": "link"
           }
         }
