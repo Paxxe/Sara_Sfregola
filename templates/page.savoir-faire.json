@@ -157,7 +157,7 @@
         "link_label": "Esplora le creazioni",
         "link_url": "",
         "button_label": "",
-        "button_url": "",
+        "button_url": "shopify://collections/abbigliamento",
         "spacious": true
       }
     }
