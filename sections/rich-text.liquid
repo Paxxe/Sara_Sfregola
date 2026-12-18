@@ -1,0 +1,136 @@
+{%- comment -%}
+  Rich text: titolo in corsivo serif + paragrafi. Riutilizzabile su ogni pagina.
+{%- endcomment -%}
+<section
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+  class="rich-text{% if section.settings.background == 'sand' %} rich-text--sand{% endif %}{% if section.settings.spacing == 'compact' %} rich-text--compact{% elsif section.settings.spacing == 'large' %} rich-text--large{% endif %}"
+>
+  <div class="rich-text__inner{% if section.settings.width == 'narrow' %} rich-text__inner--narrow{% endif %}{% if section.settings.align == 'center' %} rich-text__inner--center{% endif %}">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow mb-5">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="rich-text__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="rte rich-text__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+      <a
+        class="{% if section.settings.button_style == 'solid' %}btn-solid{% else %}line-link{% endif %} rich-text__cta"
+        href="{{ section.settings.link_url }}"
+      >
+        {{- section.settings.link_label -}}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancora (id)",
+      "info": "Facoltativa: permette di linkare la sezione con /pagina#ancora."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sopratitolo"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Titolo",
+      "default": "Tra arte e materia"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Testo",
+      "default": "<p>Racconta qui la tua storia: ogni paragrafo va a capo con il giusto respiro.</p><p>Puoi usare grassetto, corsivo, elenchi e link.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Pulsante"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Testo pulsante"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "info": "Il pulsante appare solo se testo e link sono compilati."
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Stile pulsante",
+      "options": [
+        { "value": "outline", "label": "Con bordo" },
+        { "value": "solid", "label": "Pieno" }
+      ],
+      "default": "outline"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Allineamento",
+      "options": [
+        { "value": "left", "label": "Sinistra" },
+        { "value": "center", "label": "Centrato" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Larghezza testo",
+      "options": [
+        { "value": "narrow", "label": "Stretta" },
+        { "value": "wide", "label": "Ampia" }
+      ],
+      "default": "wide"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Sfondo",
+      "options": [
+        { "value": "paper", "label": "Carta" },
+        { "value": "sand", "label": "Sabbia" }
+      ],
+      "default": "paper"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Spaziatura verticale",
+      "options": [
+        { "value": "compact", "label": "Ridotta" },
+        { "value": "normal", "label": "Normale" },
+        { "value": "large", "label": "Ampia" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text"
+    }
+  ]
+}
+{% endschema %}

@@ -943,6 +943,86 @@
 
 
   /* ------------------------------------------------------------------------
+     Rich text: titolo corsivo + paragrafi
+     ------------------------------------------------------------------------ */
+  .rich-text {
+    @apply bg-paper;
+    padding: 56px 8%;
+  }
+
+  .rich-text--sand {
+    @apply bg-sand;
+  }
+
+  .rich-text--compact {
+    padding-block: 36px;
+  }
+
+  .rich-text--large {
+    padding-block: 80px;
+  }
+
+  .rich-text__inner {
+    @apply mx-auto;
+    max-width: 980px;
+  }
+
+  .rich-text__inner--narrow {
+    max-width: 680px;
+  }
+
+  .rich-text__inner--center {
+    @apply text-center;
+  }
+
+  .rich-text__heading {
+    @apply font-serif italic;
+    font-size: clamp(30px, 3vw, 44px);
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+
+  .rich-text__text {
+    font-size: 16px;
+    line-height: 1.95;
+  }
+
+  .rich-text__heading + .rich-text__text {
+    margin-top: 28px;
+  }
+
+  .rich-text__text p + p {
+    margin-top: 1.6em;
+  }
+
+  .rich-text__inner--center .rich-text__text :is(ul, ol) {
+    @apply inline-block text-left;
+  }
+
+  .rich-text__cta {
+    margin-top: 32px;
+  }
+
+  @media (min-width: 721px) {
+    .rich-text {
+      padding: 90px 8%;
+    }
+
+    .rich-text--compact {
+      padding-block: 50px;
+    }
+
+    .rich-text--large {
+      padding-block: clamp(110px, 10vw, 160px);
+    }
+
+    .rich-text__text {
+      font-size: 17px;
+    }
+  }
+
+
+  /* ------------------------------------------------------------------------
      Pagina Atelier
      ------------------------------------------------------------------------ */
   .atelier-title {
