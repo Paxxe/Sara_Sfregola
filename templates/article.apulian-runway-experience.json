@@ -56,18 +56,56 @@
         "image_tTAijh": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/download-2.webp",
             "caption": ""
           }
         },
         "image_bektHk": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/download-3.webp",
             "caption": ""
           }
         },
         "image_a4j8B6": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/download-8.webp",
+            "caption": ""
+          }
+        },
+        "image_KhXJqr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-6.webp",
+            "caption": ""
+          }
+        },
+        "image_gCJ4f4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-5.webp",
+            "caption": ""
+          }
+        },
+        "image_w9kk4p": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-7.webp",
+            "caption": ""
+          }
+        },
+        "image_d7CCFT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-7_afea5010-db7d-48c4-89e3-2fb583d82315.webp",
+            "caption": ""
+          }
+        },
+        "image_NH6TQy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-4.webp",
             "caption": ""
           }
         }
@@ -75,13 +113,18 @@
       "block_order": [
         "image_tTAijh",
         "image_bektHk",
-        "image_a4j8B6"
+        "image_a4j8B6",
+        "image_KhXJqr",
+        "image_gCJ4f4",
+        "image_w9kk4p",
+        "image_d7CCFT",
+        "image_NH6TQy"
       ],
       "name": "Galleria articolo",
       "settings": {
         "eyebrow": "",
         "heading": "",
-        "columns": "3",
+        "columns": "4",
         "ratio": "natural",
         "show_captions": true
       }
