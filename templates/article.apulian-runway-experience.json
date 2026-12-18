@@ -221,6 +221,15 @@
         "submit_label": "Invia la richiesta",
         "success_message": "Grazie, la tua richiesta è stata inviata. Ti ricontatteremo al più presto."
       }
+    },
+    "editorial_image_9mQaMk": {
+      "type": "editorial-image",
+      "name": "Immagine editoriale",
+      "settings": {
+        "image": "shopify://shop_images/159f36c1-0900-489c-a609-4e71d8fa2238.webp",
+        "position": "full",
+        "ratio": "16 / 9"
+      }
     }
   },
   "order": [
@@ -230,6 +239,7 @@
     "article_gallery_g8wtrP",
     "rich_text_jB9edn",
     "article_gallery_4Q9N3p",
+    "editorial_image_9mQaMk",
     "chiusura",
     "consulenza"
   ]
