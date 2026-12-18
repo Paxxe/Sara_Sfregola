@@ -1,0 +1,161 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_category": true,
+        "place": "Drexel University, Filadelfia",
+        "show_date": false,
+        "subtitle": "",
+        "show_author": false,
+        "hero_mode": "image"
+      }
+    },
+    "galleria": {
+      "type": "article-gallery",
+      "blocks": {
+        "foto-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download.webp",
+            "caption": ""
+          }
+        },
+        "foto-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-1.webp",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "foto-1",
+        "foto-2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "columns": "2",
+        "ratio": "natural",
+        "show_captions": true
+      }
+    },
+    "article_gallery_g8wtrP": {
+      "type": "article-gallery",
+      "blocks": {
+        "image_tTAijh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-2.webp",
+            "caption": ""
+          }
+        },
+        "image_bektHk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-3.webp",
+            "caption": ""
+          }
+        },
+        "image_a4j8B6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-8.webp",
+            "caption": ""
+          }
+        },
+        "image_KhXJqr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-6.webp",
+            "caption": ""
+          }
+        },
+        "image_gCJ4f4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-5.webp",
+            "caption": ""
+          }
+        },
+        "image_w9kk4p": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-7.webp",
+            "caption": ""
+          }
+        },
+        "image_d7CCFT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-7_afea5010-db7d-48c4-89e3-2fb583d82315.webp",
+            "caption": ""
+          }
+        },
+        "image_NH6TQy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/download-4.webp",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_tTAijh",
+        "image_bektHk",
+        "image_a4j8B6",
+        "image_KhXJqr",
+        "image_gCJ4f4",
+        "image_w9kk4p",
+        "image_d7CCFT",
+        "image_NH6TQy"
+      ],
+      "name": "Galleria articolo",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "columns": "4",
+        "ratio": "natural",
+        "show_captions": true
+      }
+    },
+    "chiusura": {
+      "type": "article-footer",
+      "settings": {}
+    },
+    "consulenza": {
+      "type": "contact-consultation",
+      "settings": {
+        "anchor": "consulenza",
+        "number": "",
+        "eyebrow": "PRIVATE APPOINTMENT",
+        "heading": "Consulenza privata",
+        "text": "",
+        "button_label": "Prepara la tua richiesta",
+        "button_mode": "dialog",
+        "button_url": "shopify://pages/contact",
+        "form_heading": "Prepara la tua richiesta",
+        "request_types": "Abito da sposa, Abito da cerimonia, Couture su misura, Accessori, Altro",
+        "submit_label": "Invia la richiesta",
+        "success_message": "Grazie, la tua richiesta è stata inviata. Ti ricontatteremo al più presto."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "galleria",
+    "article_gallery_g8wtrP",
+    "chiusura",
+    "consulenza"
+  ]
+}
