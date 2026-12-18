@@ -1,0 +1,121 @@
+{%- comment -%}
+  Immagine a tutta larghezza, bordo a bordo. Immagine mobile facoltativa.
+  Il punto focale impostato in Shopify (Contenuti → File) guida il ritaglio.
+{%- endcomment -%}
+{%- liquid
+  assign desktop_image = section.settings.image
+  assign mobile_image = section.settings.image_mobile | default: desktop_image
+  assign has_mobile = false
+  if section.settings.image_mobile != blank and desktop_image != blank
+    assign has_mobile = true
+  endif
+  assign is_natural = false
+  if section.settings.height == 'natural'
+    assign is_natural = true
+  endif
+  assign img_class = 'h-full w-full object-cover'
+  if is_natural
+    assign img_class = 'block h-auto w-full'
+  endif
+-%}
+<section
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+  {% endif %}
+  class="image-full{% if section.settings.height == '16-9' %} image-full--16-9{% elsif section.settings.height == '21-9' %} image-full--21-9{% elsif section.settings.height == 'screen' %} image-full--screen{% else %} image-full--natural{% endif %}{% if section.settings.spaced %} image-full--spaced{% endif %}"
+>
+  {%- if section.settings.link_url != blank -%}
+    <a class="image-full__frame" href="{{ section.settings.link_url }}"{% if section.settings.image.alt != blank %} aria-label="{{ section.settings.image.alt | escape }}"{% endif %}>
+  {%- else -%}
+    <div class="image-full__frame">
+  {%- endif -%}
+
+  {%- if has_mobile -%}
+    <div class="image-full__img md:hidden">
+      {%- render 'media', image: mobile_image, class: img_class, sizes: '100vw' -%}
+    </div>
+    <div class="image-full__img hidden md:block">
+      {%- render 'media', image: desktop_image, class: img_class, sizes: '100vw' -%}
+    </div>
+  {%- else -%}
+    <div class="image-full__img">
+      {%- render 'media',
+        image: desktop_image,
+        placeholder: 'lifestyle-1',
+        class: img_class,
+        sizes: '100vw'
+      -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.link_url != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.caption != blank -%}
+    <p class="image-full__caption">{{ section.settings.caption }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Immagine a tutta larghezza",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Immagine",
+      "info": "Consigliata almeno 2400px di larghezza. Imposta il punto focale dall'immagine per controllare il ritaglio."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Immagine mobile (facoltativa)",
+      "info": "Se vuota, su mobile si usa l'immagine principale."
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Altezza",
+      "options": [
+        { "value": "natural", "label": "Proporzioni originali" },
+        { "value": "16-9", "label": "16:9" },
+        { "value": "21-9", "label": "Panoramica (21:9)" },
+        { "value": "screen", "label": "Tutto schermo" }
+      ],
+      "default": "16-9"
+    },
+    {
+      "type": "checkbox",
+      "id": "spaced",
+      "label": "Spazio sopra e sotto",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Didascalia (facoltativa)"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link (facoltativo)",
+      "info": "Rende l'immagine cliccabile."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Ancora (id)",
+      "info": "Facoltativa: permette di linkare la sezione con /pagina#ancora."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Immagine a tutta larghezza"
+    }
+  ]
+}
+{% endschema %}

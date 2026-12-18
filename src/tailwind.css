@@ -943,6 +943,69 @@
 
 
   /* ------------------------------------------------------------------------
+     Immagine a tutta larghezza
+     ------------------------------------------------------------------------ */
+  .image-full--spaced {
+    padding-block: 40px;
+  }
+
+  .image-full__frame {
+    @apply relative block overflow-hidden bg-mist;
+  }
+
+  .image-full--natural .image-full__frame {
+    @apply bg-transparent;
+  }
+
+  .image-full--16-9 .image-full__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .image-full--21-9 .image-full__frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .image-full--screen .image-full__frame {
+    height: 100svh;
+  }
+
+  .image-full:not(.image-full--natural) .image-full__img {
+    @apply absolute inset-0;
+  }
+
+  .image-full__img > :is(img, svg) {
+    @apply h-full w-full;
+  }
+
+  .image-full__caption {
+    @apply text-[11px] text-muted;
+    padding: 12px 8% 0;
+  }
+
+  a.image-full__frame:hover {
+    opacity: 1;
+  }
+
+  @media (min-width: 721px) {
+    .image-full--spaced {
+      padding-block: clamp(60px, 6vw, 100px);
+    }
+
+    .image-full--16-9 .image-full__frame {
+      aspect-ratio: 16 / 9;
+    }
+
+    .image-full--21-9 .image-full__frame {
+      aspect-ratio: 21 / 9;
+    }
+
+    .image-full__caption {
+      padding-inline: 6%;
+    }
+  }
+
+
+  /* ------------------------------------------------------------------------
      Rich text: titolo corsivo + paragrafi
      ------------------------------------------------------------------------ */
   .rich-text {
