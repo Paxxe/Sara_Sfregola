@@ -34,7 +34,7 @@
       "settings": {
         "menu": "main-menu",
         "secondary_label": "Customer care",
-        "secondary_url": ""
+        "secondary_url": "shopify://pages/contact"
       }
     }
   },
