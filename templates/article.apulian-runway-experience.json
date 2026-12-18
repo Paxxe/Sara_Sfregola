@@ -26,29 +26,21 @@
         "foto-1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/press-filadelfia-pannello.webp",
-            "caption": "Pannello Italia è Moda alla Drexel University"
+            "image": "shopify://shop_images/download.webp",
+            "caption": ""
           }
         },
         "foto-2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/press-filadelfia-capi.webp",
-            "caption": "Capi esposti nella sala"
-          }
-        },
-        "foto-3": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/press-filadelfia-cna.webp",
-            "caption": "Allestimento CNA Federmoda"
+            "image": "shopify://shop_images/download-1.webp",
+            "caption": ""
           }
         }
       },
       "block_order": [
         "foto-1",
-        "foto-2",
-        "foto-3"
+        "foto-2"
       ],
       "settings": {
         "eyebrow": "",
