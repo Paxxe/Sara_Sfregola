@@ -50,6 +50,23 @@
         "show_captions": true
       }
     },
+    "rich_text_y8Y6PU": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "anchor": "",
+        "eyebrow": "",
+        "heading": "Tra arte e materia",
+        "text": "<p>La ricerca di Sara Sfregola attraversa la memoria personale e l’universo dei graffiti americani. Le suggestioni pittoriche prendono forma in un abito dalle iridescenze dorate e violacee, mentre una creazione in nero e giallo accosta rigore sartoriale e forza grafica. Corsetti strutturati, drappeggi asimmetrici e lavorazioni a uncinetto restituiscono movimento e profondità.</p><p>Anche gli accessori diventano parte integrante del racconto. DIRMA interpreta la tecnica del macramè attraverso intrecci e materiali che mettono in risalto la struttura del gesto artigianale. Un incontro di sensibilità diverse, legate dalla stessa attenzione per la materia e per le possibilità espressive del lavoro manuale.</p>",
+        "link_label": "",
+        "link_url": "",
+        "button_style": "outline",
+        "align": "left",
+        "width": "wide",
+        "background": "paper",
+        "spacing": "normal"
+      }
+    },
     "article_gallery_g8wtrP": {
       "type": "article-gallery",
       "blocks": {
@@ -154,6 +171,7 @@
   "order": [
     "main",
     "galleria",
+    "rich_text_y8Y6PU",
     "article_gallery_g8wtrP",
     "chiusura",
     "consulenza"
