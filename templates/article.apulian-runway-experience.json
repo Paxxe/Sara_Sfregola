@@ -50,6 +50,42 @@
         "show_captions": true
       }
     },
+    "article_gallery_g8wtrP": {
+      "type": "article-gallery",
+      "blocks": {
+        "image_tTAijh": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "image_bektHk": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "image_a4j8B6": {
+          "type": "image",
+          "settings": {
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_tTAijh",
+        "image_bektHk",
+        "image_a4j8B6"
+      ],
+      "name": "Galleria articolo",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "columns": "3",
+        "ratio": "natural",
+        "show_captions": true
+      }
+    },
     "chiusura": {
       "type": "article-footer",
       "settings": {}
@@ -64,7 +100,7 @@
         "text": "",
         "button_label": "Prepara la tua richiesta",
         "button_mode": "dialog",
-        "button_url": "",
+        "button_url": "shopify://pages/contact",
         "form_heading": "Prepara la tua richiesta",
         "request_types": "Abito da sposa, Abito da cerimonia, Couture su misura, Accessori, Altro",
         "submit_label": "Invia la richiesta",
@@ -75,6 +111,7 @@
   "order": [
     "main",
     "galleria",
+    "article_gallery_g8wtrP",
     "chiusura",
     "consulenza"
   ]
